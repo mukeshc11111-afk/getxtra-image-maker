@@ -1,0 +1,16 @@
+{
+ "file": "images/school-erp/2026-11-29/school-erp-023414-03.jpg",
+ "bytes": 569245,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "school office, principal and an office staff member looking at a laptop together, smiling",
+ "final_prompt": "school office, principal and an office staff member looking at a laptop together, smiling, modern Indian school, students in neat uniforms, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "school-erp",
+ "style": "photo",
+ "seed": 1557121307,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/school-erp/2026-11-29/school-erp-023414-03-web.webp",
+ "thumb": "images/school-erp/2026-11-29/school-erp-023414-03-thumb.webp",
+ "time": "2026-11-29T02:34:40Z"
+}

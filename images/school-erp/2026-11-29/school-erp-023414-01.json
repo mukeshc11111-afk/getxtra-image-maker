@@ -1,0 +1,16 @@
+{
+ "file": "images/school-erp/2026-11-29/school-erp-023414-01.jpg",
+ "bytes": 607539,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "bright classroom, wide shot from the back, students raising hands, teacher at a large smart board",
+ "final_prompt": "bright classroom, wide shot from the back, students raising hands, teacher at a large smart board, modern Indian school, students in neat uniforms, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "school-erp",
+ "style": "photo",
+ "seed": 2109507908,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/school-erp/2026-11-29/school-erp-023414-01-web.webp",
+ "thumb": "images/school-erp/2026-11-29/school-erp-023414-01-thumb.webp",
+ "time": "2026-11-29T02:34:24Z"
+}

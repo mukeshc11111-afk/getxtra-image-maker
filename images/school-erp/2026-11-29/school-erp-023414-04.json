@@ -1,0 +1,16 @@
+{
+ "file": "images/school-erp/2026-11-29/school-erp-023414-04.jpg",
+ "bytes": 570977,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "parent and child at the school reception, receptionist helping with a tablet",
+ "final_prompt": "parent and child at the school reception, receptionist helping with a tablet, modern Indian school, students in neat uniforms, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "school-erp",
+ "style": "photo",
+ "seed": 1419163039,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/school-erp/2026-11-29/school-erp-023414-04-web.webp",
+ "thumb": "images/school-erp/2026-11-29/school-erp-023414-04-thumb.webp",
+ "time": "2026-11-29T02:34:49Z"
+}

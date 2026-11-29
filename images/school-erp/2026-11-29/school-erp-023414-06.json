@@ -1,0 +1,16 @@
+{
+ "file": "images/school-erp/2026-11-29/school-erp-023414-06.jpg",
+ "bytes": 685527,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "school library, students reading at long wooden tables, tall bookshelves",
+ "final_prompt": "school library, students reading at long wooden tables, tall bookshelves, modern Indian school, students in neat uniforms, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "school-erp",
+ "style": "photo",
+ "seed": 28941619,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/school-erp/2026-11-29/school-erp-023414-06-web.webp",
+ "thumb": "images/school-erp/2026-11-29/school-erp-023414-06-thumb.webp",
+ "time": "2026-11-29T02:35:04Z"
+}

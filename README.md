@@ -1,3 +1,14 @@
-# Generated images
+# Product Demo Image Generator — gallery
 
-Made by Actions -> Image maker. Code: tools/image-gen on main.
+6 pictures. Newest first, the latest 12 of each product. Made by **Actions → Product Demo Image Generator**. Every picture: **web** = WebP for the site, **full** = original, **info** = prompt, seed and model (same seed + prompt + model = same picture).
+
+Products: [School ERP](#school-erp)
+
+<a id="school-erp"></a>
+## School ERP (6)
+
+|   |   |   |
+|---|---|---|
+| <img src="images/school-erp/2026-11-29/school-erp-023414-06-thumb.webp" width="240" alt="school library, students reading at long wooden tables, tall bookshelves"><br>[web](images/school-erp/2026-11-29/school-erp-023414-06-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-06.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-06.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/school-erp/2026-11-29/school-erp-023414-05-thumb.webp" width="240" alt="computer lab, students working on computers, teacher helping one student"><br>[web](images/school-erp/2026-11-29/school-erp-023414-05-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-05.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-05.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/school-erp/2026-11-29/school-erp-023414-04-thumb.webp" width="240" alt="parent and child at the school reception, receptionist helping with a tablet"><br>[web](images/school-erp/2026-11-29/school-erp-023414-04-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-04.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-04.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> |
+| <img src="images/school-erp/2026-11-29/school-erp-023414-03-thumb.webp" width="240" alt="school office, principal and an office staff member looking at a laptop together"><br>[web](images/school-erp/2026-11-29/school-erp-023414-03-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-03.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-03.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/school-erp/2026-11-29/school-erp-023414-02-thumb.webp" width="240" alt="school building with a green lawn and palm trees, students walking with school b"><br>[web](images/school-erp/2026-11-29/school-erp-023414-02-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-02.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-02.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/school-erp/2026-11-29/school-erp-023414-01-thumb.webp" width="240" alt="bright classroom, wide shot from the back, students raising hands, teacher at a "><br>[web](images/school-erp/2026-11-29/school-erp-023414-01-web.webp) · [full](images/school-erp/2026-11-29/school-erp-023414-01.jpg) · [info](images/school-erp/2026-11-29/school-erp-023414-01.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> |
+
