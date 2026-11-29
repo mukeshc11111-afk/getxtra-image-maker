@@ -1,0 +1,16 @@
+{
+ "file": "images/chatbox/2026-11-29/chatbox-industry-045938-06.jpg",
+ "bytes": 542482,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "travel agent planning a family holiday, chatting on a phone, maps and brochures on the desk",
+ "final_prompt": "travel agent planning a family holiday, chatting on a phone, maps and brochures on the desk, small Indian business using WhatsApp chat on a smartphone, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "chatbox",
+ "style": "photo",
+ "seed": 1691479012,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/chatbox/2026-11-29/chatbox-industry-045938-06-web.webp",
+ "thumb": "images/chatbox/2026-11-29/chatbox-industry-045938-06-thumb.webp",
+ "time": "2026-11-29T05:00:23Z"
+}
