@@ -1,0 +1,16 @@
+{
+ "file": "images/chatbox/2026-11-29/chatbox-industry-support-050504-01.jpg",
+ "bytes": 535325,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "customer support team with headsets answering chats on laptops in a bright office, phones on the desk showing plain colourful cards, no app logos",
+ "final_prompt": "customer support team with headsets answering chats on laptops in a bright office, phones on the desk showing plain colourful cards, no app logos, small Indian business using WhatsApp chat on a smartphone, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "chatbox",
+ "style": "photo",
+ "seed": 1657767787,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/chatbox/2026-11-29/chatbox-industry-support-050504-01-web.webp",
+ "thumb": "images/chatbox/2026-11-29/chatbox-industry-support-050504-01-thumb.webp",
+ "time": "2026-11-29T05:05:12Z"
+}
