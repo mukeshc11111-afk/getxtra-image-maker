@@ -1,0 +1,16 @@
+{
+ "file": "images/custom/2026-11-29/chatbox-catalog-redo-050508-01.jpg",
+ "bytes": 400762,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "wall-mounted split air conditioner indoor unit, long slim white rectangle mounted high on a plain wall, front view",
+ "final_prompt": "wall-mounted split air conditioner indoor unit, long slim white rectangle mounted high on a plain wall, front view, clean studio product photo, soft shadows, plain light background, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "",
+ "style": "studio",
+ "seed": 1702431690,
+ "asked": "1024x1024",
+ "made": "1024x1024",
+ "web": "images/custom/2026-11-29/chatbox-catalog-redo-050508-01-web.webp",
+ "thumb": "images/custom/2026-11-29/chatbox-catalog-redo-050508-01-thumb.webp",
+ "time": "2026-11-29T05:05:13Z"
+}
