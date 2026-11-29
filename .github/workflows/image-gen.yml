@@ -90,9 +90,8 @@ on:
         required: false
 permissions:
   contents: write
-concurrency:
-  group: image-gen
-  cancel-in-progress: false
+# No concurrency group: GitHub keeps only one waiting run per group and cancels the rest. Runs go in parallel and the
+# save step below starts again from the newest generated-images when another run saved first.
 jobs:
   make:
     runs-on: ubuntu-24.04
@@ -153,22 +152,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           tools="$PWD/tools/image-gen"
           cp -r out "$RUNNER_TEMP/out"; cp result.jsonl "$RUNNER_TEMP/result.jsonl"
-          if git ls-remote --exit-code --heads origin generated-images >/dev/null; then
-            git fetch -q --depth 1 origin generated-images
-            git worktree add -q "$RUNNER_TEMP/gi" FETCH_HEAD
-            cd "$RUNNER_TEMP/gi"; git checkout -q -B generated-images
-          else
-            git worktree add -q --detach "$RUNNER_TEMP/gi"
-            cd "$RUNNER_TEMP/gi"; git checkout -q --orphan generated-images; git rm -rqf . ; git clean -fdq
-          fi
-          dir="images/$GROUP/$DAY"; mkdir -p "$dir"
-          python3 "$tools/summary.py" "$RUNNER_TEMP/result.jsonl" "$RUNNER_TEMP" "$dir" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
-          python3 "$tools/gallery.py" . "$tools/presets.json"
-          git add -A
-          git commit -q -m "Images: $GROUP $DAY (run $GITHUB_RUN_NUMBER)"
-          for i in 1 2 3; do
-            git push -q origin HEAD:generated-images && break
-            git pull -q --rebase origin generated-images
+          dir="images/$GROUP/$DAY"
+          python3 "$tools/summary.py" "$RUNNER_TEMP/result.jsonl" "$RUNNER_TEMP" "$RUNNER_TEMP/staged/$dir" "$GITHUB_REPOSITORY" "$dir" >> "$GITHUB_STEP_SUMMARY"
+          saved=no
+          for i in 1 2 3 4 5 6; do
+            rm -rf "$RUNNER_TEMP/gi"; git worktree prune
+            if git ls-remote --exit-code --heads origin generated-images >/dev/null; then
+              git fetch -q --depth 1 origin generated-images
+              git worktree add -q --detach "$RUNNER_TEMP/gi" FETCH_HEAD
+              cd "$RUNNER_TEMP/gi"
+            else
+              git worktree add -q --detach "$RUNNER_TEMP/gi"
+              cd "$RUNNER_TEMP/gi"; git checkout -q --orphan generated-images; git rm -rqf . ; git clean -fdq
+            fi
+            mkdir -p "$dir"; cp -r "$RUNNER_TEMP/staged/$dir/." "$dir/"
+            python3 "$tools/gallery.py" . "$tools/presets.json"
+            git add -A
+            git commit -q -m "Images: $GROUP $DAY (run $GITHUB_RUN_NUMBER)"
+            if git push -q origin HEAD:refs/heads/generated-images; then saved=yes; cd "$GITHUB_WORKSPACE"; break; fi
+            echo "another run saved first, trying again ($i)"; cd "$GITHUB_WORKSPACE"; sleep $((i * 3))
           done
+          [ "$saved" = yes ] || { echo "::error::Could not save on generated-images"; exit 1; }
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Gallery: https://github.com/$GITHUB_REPOSITORY/tree/generated-images · all files in one download: Artifacts (images-$GITHUB_RUN_NUMBER)" >> "$GITHUB_STEP_SUMMARY"

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Copy a run's pictures into the gallery folder and print the run summary (Markdown).
 
-Usage: python3 summary.py <result.jsonl> <folder that holds out/> <target dir in the checkout> <owner/repo>
+Usage: python3 summary.py <result.jsonl> <folder that holds out/> <target dir> <owner/repo> [path in the gallery]
+The files are copied to <target dir>; links and records use [path in the gallery] (default: <target dir>).
 """
 import json
 import os
@@ -24,6 +25,7 @@ def neurons(rec):
 
 def main():
     results, src_root, target, repo = sys.argv[1:5]
+    rel = sys.argv[5] if len(sys.argv) > 5 else target
     os.makedirs(target, exist_ok=True)
     recs = []
     with open(results, encoding="utf-8") as f:
@@ -46,16 +48,16 @@ def main():
         r2 = dict(r)
         for k in ("file", "web", "thumb"):
             if r2.get(k):
-                r2[k] = os.path.join(target, os.path.basename(r2[k])).replace(os.sep, "/")
+                r2[k] = rel.rstrip("/") + "/" + os.path.basename(r2[k])
         with open(rec_path, "w", encoding="utf-8") as f:
             json.dump(r2, f, ensure_ascii=False, indent=1)
         name = os.path.basename(r["file"])
         thumb = os.path.basename(r.get("thumb") or r["file"])
         web = os.path.basename(r.get("web") or r["file"])
         used += neurons(r)
-        print(f'<img src="{raw}{target}/{thumb}" width="320"><br>')
+        print(f'<img src="{raw}{rel}/{thumb}" width="320"><br>')
         print(f"**{name}** · {r.get('made') or r.get('asked')} · {r['provider']} · seed `{r.get('seed')}`  ")
-        print(f"[web]({blob}{target}/{web}) · [full]({blob}{target}/{name}) · prompt: {r['prompt'][:140]}")
+        print(f"[web]({blob}{rel}/{web}) · [full]({blob}{rel}/{name}) · prompt: {r['prompt'][:140]}")
         print()
     if used:
         print(f"Cloudflare: about **{used:,.0f}** of the 10,000 free neurons a day used by this run "
