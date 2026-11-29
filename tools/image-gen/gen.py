@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GetXtra image maker: one text prompt -> one image file.
+"""GetXtra Product Demo Image Generator: text prompts or product presets -> demo images for home pages.
 
 Providers
   pollinations  Pollinations.ai. Without a key it uses the free Classic API (no sign-up, rate-limited).
@@ -259,7 +259,8 @@ def cloudflare(prompt, width, height, seed, model):
         raise GenError(f"bad Cloudflare model name: {model}")
     url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
     headers = {"Authorization": f"Bearer {token}"}
-    w, h = (max(256, min(2048, round(v / 16) * 16)) for v in (width, height))
+    cap = 1920 if "klein" in model else 2048  # flux-2-klein-4b: 256-1920 (Cloudflare docs)
+    w, h = (max(256, min(cap, round(v / 16) * 16)) for v in (width, height))
     if any(p in model for p in CF_MULTIPART):
         boundary = "----gx" + os.urandom(12).hex()
         fields = {"prompt": prompt, "width": str(w), "height": str(h)}
@@ -361,73 +362,157 @@ def gemini(prompt, width, height, seed, model):
     raise GenError(f"Gemini ({model}): {why}")
 
 
-PROVIDERS = ["cloudflare", "flux", "gemini", "pollinations", "huggingface", "auto"]
+PROVIDERS = ["auto", "cloudflare", "flux", "gemini", "pollinations", "huggingface"]
 MAX_IMAGES = 20
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB_MAX = 1600   # longest side of the web copy
+THUMB_W = 640    # width of the thumbnail
 
 
-def make_one(prompt, a, seed):
-    """Try the providers in order; returns (ctype, data, used) or raises GenError with every reason."""
-    order = {
-        "auto": (["gemini"] if os.environ.get("GEMINI_API_KEY") else [])
-        + (["cloudflare"] if os.environ.get("CLOUDFLARE_API_TOKEN") else [])
-        + (["huggingface"] if os.environ.get("HF_TOKEN") else []) + ["flux", "pollinations"],
-    }.get(a.provider, [a.provider])
+def load_presets(path=None):
+    with open(path or os.path.join(HERE, "presets.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build_prompt(text, product, style, presets):
+    """User text or a product scene + product context + style + quality words."""
+    parts = [text.strip()]
+    if product:
+        parts.append(product["context"])
+    if any(w in text.lower() for w in ("screen", "laptop", "monitor", "tablet", "phone", "board", "computer")):
+        parts.append(presets["screen"])
+    if style:
+        parts.append(presets["styles"][style])
+    parts.append(presets["quality"])
+    return ", ".join(p for p in parts if p)
+
+
+def auto_order():
+    """Best first: Cloudflare (free quota, sharp), Gemini, Hugging Face (when keys are set), then the free Space and
+    Pollinations, so a run still makes pictures when a quota is used up."""
+    order = []
+    if os.environ.get("CLOUDFLARE_API_TOKEN"):
+        order.append("cloudflare")
+    if os.environ.get("GEMINI_API_KEY"):
+        order.append("gemini")
+    if os.environ.get("HF_TOKEN"):
+        order.append("huggingface")
+    return order + ["flux", "pollinations"]
+
+
+def make_one(prompt, a, seed, skip):
+    """Try the providers in order; returns (ctype, data, used, provider) or raises GenError with every reason.
+    `skip` keeps providers that already said "no quota" in this run, so they are not asked again."""
+    order = auto_order() if a.provider == "auto" else [a.provider]
     errors = []
     for prov in order:
+        if prov in skip:
+            continue
         model = a.model if a.provider != "auto" else ""   # --model belongs to the chosen provider
-        print(f"{prov}: making {a.width}x{a.height} ...", file=sys.stderr)
+        print(f"  {prov}: {a.width}x{a.height}, seed {seed} ...", file=sys.stderr)
         try:
             if prov == "pollinations":
-                return pollinations(prompt, a.width, a.height, seed, model, a.keep_logo)
-            if prov == "cloudflare":
-                return cloudflare(prompt, a.width, a.height, seed, model)
-            if prov == "gemini":
-                return gemini(prompt, a.width, a.height, seed, model)
-            if prov == "flux":
-                return flux_space(prompt, a.width, a.height, seed, model)
-            return huggingface(prompt, a.width, a.height, seed, model)
+                r = pollinations(prompt, a.width, a.height, seed, model, a.keep_logo)
+            elif prov == "cloudflare":
+                r = cloudflare(prompt, a.width, a.height, seed, model)
+            elif prov == "gemini":
+                r = gemini(prompt, a.width, a.height, seed, model)
+            elif prov == "flux":
+                r = flux_space(prompt, a.width, a.height, seed, model)
+            else:
+                r = huggingface(prompt, a.width, a.height, seed, model)
+            return r + (prov,)
         except GenError as e:
             errors.append(f"{prov}: {e}")
-            print(f"  failed: {e}", file=sys.stderr)
-    raise GenError("; ".join(errors))
+            print(f"    failed: {e}", file=sys.stderr)
+            if a.provider == "auto" and (e.status in (401, 402, 403, 429) or "quota" in str(e) or "used up" in str(e)):
+                skip.add(prov)
+    raise GenError("; ".join(errors) or "every provider is out of quota in this run")
+
+
+def web_copies(path, data):
+    """A web copy (WebP, longest side <= WEB_MAX) and a thumbnail (WebP, THUMB_W wide). Needs Pillow."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return {}
+    im = Image.open(BytesIO(data))
+    im.load()
+    im = im.convert("RGB")
+    out = {}
+    stem = os.path.splitext(path)[0]
+    web = im.copy()
+    web.thumbnail((WEB_MAX, WEB_MAX))
+    web.save(stem + "-web.webp", "WEBP", quality=82, method=6)
+    out["web"] = stem + "-web.webp"
+    th = im.copy()
+    th.thumbnail((THUMB_W, THUMB_W * 4))
+    th.save(stem + "-thumb.webp", "WEBP", quality=78, method=6)
+    out["thumb"] = stem + "-thumb.webp"
+    out["size"] = f"{im.width}x{im.height}"
+    return out
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Make images from text prompts.")
-    ap.add_argument("prompt", help='one prompt, or several separated by " | "')
-    ap.add_argument("-p", "--provider", choices=PROVIDERS, default="pollinations")
-    ap.add_argument("-W", "--width", type=int, default=1024)
-    ap.add_argument("-H", "--height", type=int, default=1024)
+    ap = argparse.ArgumentParser(description="Product Demo Image Generator: demo images from prompts or presets.")
+    ap.add_argument("prompt", nargs="?", default="",
+                    help='one prompt, or several separated by " | "; empty with --product = the product\'s scenes')
+    ap.add_argument("--product", default="", help="product preset (see --list)")
+    ap.add_argument("--style", default="photo", help="style preset (see --list), 'none' = no style words")
+    ap.add_argument("--raw", action="store_true", help="send the prompt as it is (no product / style / quality words)")
+    ap.add_argument("-p", "--provider", choices=PROVIDERS, default="auto")
+    ap.add_argument("-W", "--width", type=int, default=1280)
+    ap.add_argument("-H", "--height", type=int, default=720)
     ap.add_argument("-s", "--seed", type=int, default=None, help="same seed + prompt = same picture")
-    ap.add_argument("-n", "--count", type=int, default=1, help=f"pictures per prompt (1-{MAX_IMAGES})")
+    ap.add_argument("-n", "--count", type=int, default=1, help=f"pictures per prompt (at most {MAX_IMAGES} a run)")
     ap.add_argument("-m", "--model", default="", help="model name (empty = the provider's default)")
-    ap.add_argument("-o", "--out", default="image", help="output path; the right extension is added")
+    ap.add_argument("-o", "--out", default="image", help="output path without extension")
+    ap.add_argument("--web", action="store_true", help="also write <name>-web.webp and <name>-thumb.webp (Pillow)")
     ap.add_argument("--keep-logo", action="store_true", help="keep the Pollinations logo strip (free API)")
+    ap.add_argument("--list", action="store_true", help="print the products and styles, then stop")
     a = ap.parse_args()
 
-    prompts = [p.strip() for p in a.prompt.split(" | ") if p.strip()]
-    if not prompts:
-        sys.exit("error: the prompt is empty")
-    if any(len(p) > 2000 for p in prompts):
-        sys.exit("error: a prompt is longer than 2000 characters")
+    presets = load_presets()
+    if a.list:
+        print("styles:", ", ".join(presets["styles"]))
+        for slug, p in presets["products"].items():
+            print(f"{slug:26} {p['name']} ({len(p['scenes'])} scenes)")
+        return
+    product = None
+    if a.product and a.product != "none":
+        product = presets["products"].get(a.product)
+        if not product:
+            sys.exit(f"error: unknown product '{a.product}' (see --list)")
+    style = None if a.style in ("", "none") else a.style
+    if style and style not in presets["styles"]:
+        sys.exit(f"error: unknown style '{a.style}' (see --list)")
+
+    texts = [p.strip() for p in a.prompt.split(" | ") if p.strip()]
+    if not texts and product:
+        texts = list(product["scenes"])
+    if not texts:
+        sys.exit("error: write a prompt or choose a product")
+    if any(len(t) > 1500 for t in texts):
+        sys.exit("error: a prompt is longer than 1500 characters")
     for v, name in ((a.width, "width"), (a.height, "height")):
         if not 256 <= v <= 2048:
             sys.exit(f"error: {name} must be 256-2048")
     if not 1 <= a.count <= MAX_IMAGES:
         sys.exit(f"error: count must be 1-{MAX_IMAGES}")
-    jobs = [(p, i) for p in prompts for i in range(a.count)]
+    jobs = [(t, i) for t in texts for i in range(a.count)]
     if len(jobs) > MAX_IMAGES:
-        sys.exit(f"error: {len(jobs)} pictures asked, at most {MAX_IMAGES} in one run")
+        print(f"note: {len(jobs)} pictures asked, making the first {MAX_IMAGES} (one run's limit)", file=sys.stderr)
+        jobs = jobs[:MAX_IMAGES]
 
-    base, ext = os.path.splitext(a.out)
-    base = base if ext.lower() in TYPES.values() else a.out
-    made, failed = 0, []
-    for k, (prompt, i) in enumerate(jobs, 1):
-        # a fixed seed gives each extra copy the next seed, so copies differ but stay repeatable
-        seed = None if a.seed is None else a.seed + i
-        print(f"[{k}/{len(jobs)}] {prompt[:70]}", file=sys.stderr)
+    base = os.path.splitext(a.out)[0] if os.path.splitext(a.out)[1].lower() in TYPES.values() else a.out
+    made, failed, skip = 0, [], set()
+    for k, (text, i) in enumerate(jobs, 1):
+        final = text if a.raw else build_prompt(text, product, style, presets)
+        # every picture gets a seed and keeps it, so a good one can be made again (same seed + prompt + model)
+        seed = (a.seed + i) if a.seed is not None else int.from_bytes(os.urandom(4), "big") % 2147483647
+        print(f"[{k}/{len(jobs)}] {text[:80]}", file=sys.stderr)
         try:
-            ctype, data, used = make_one(prompt, a, seed)
+            ctype, data, used, prov = make_one(final, a, seed, skip)
         except GenError as e:
             failed.append(f"[{k}] {e}")
             continue
@@ -435,9 +520,19 @@ def main():
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "wb") as f:
             f.write(data)
+        extra = web_copies(path, data) if a.web else {}
+        record = {
+            "file": path, "bytes": len(data), "type": ctype, "provider": used, "prompt": text,
+            "final_prompt": final, "product": a.product if product else "", "style": style or "",
+            "seed": seed if prov in ("cloudflare", "flux", "pollinations", "huggingface", "gemini") else None,
+            "asked": f"{a.width}x{a.height}", "made": extra.get("size", ""),
+            "web": extra.get("web", ""), "thumb": extra.get("thumb", ""),
+            "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        with open(os.path.splitext(path)[0] + ".json", "w", encoding="utf-8") as f:
+            json.dump(record, f, ensure_ascii=False, indent=1)
         made += 1
-        print(json.dumps({"file": path, "bytes": len(data), "type": ctype, "provider": used, "prompt": prompt}),
-              flush=True)
+        print(json.dumps(record, ensure_ascii=False), flush=True)
     if failed:
         print("not made:\n" + "\n".join(failed), file=sys.stderr)
     if not made:

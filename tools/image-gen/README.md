@@ -1,86 +1,57 @@
-# Image maker (Pollinations.ai + Hugging Face)
+# Product Demo Image Generator
 
-Ek prompt likho, ek image ban jaati hai. Phone se GitHub par hi chalta hai.
+GetXtra ke har product ke home page / demo ke liye AI photo. Product chuno, uske taiyaar scene apne aap bante hain;
+ya apna prompt likho. Phone se GitHub par hi chalta hai.
 
-- Script: `tools/image-gen/gen.py` (sirf Python, koi package install nahi).
-- Workflow: `.github/workflows/image-gen.yml` (GitHub → **Actions** → **Image maker**).
-- Images save hoti hain branch **`generated-images`** me: `images/<date>/<name>.<ext>` + `prompts.tsv`
-  (kaunsa prompt, kis provider se). Saath me run ke **Artifacts** me download bhi milti hai (30 din).
+- Workflow: **Actions → Product Demo Image Generator → Run workflow** (public repo `getxtra-image-maker`
+  me chalao: wahan GitHub minute free hain).
+- Code: `tools/image-gen/` — `gen.py` (photo banana), `presets.json` (products, scenes, styles), `gallery.py`
+  (gallery page), `summary.py` (run ka result).
+- Photos: branch **`generated-images`** → `images/<product>/<date>/`. Us branch ka page (README) hi **gallery**
+  hai: har product ki nayi 12 photo, thumbnail ke saath.
+
+## Har photo ke saath kya milta hai
+
+| File | Kis kaam ki |
+|---|---|
+| `<naam>.jpg` / `.webp` | Original, poori quality |
+| `<naam>-web.webp` | Website ke liye halki WebP (lambi side max 1600 px). **Home page par yahi lagao** |
+| `<naam>-thumb.webp` | 640 px chhoti photo (card, list, gallery) |
+| `<naam>.json` | Record: prompt, poora prompt, product, style, provider + model, **seed**, size, time |
+
+Wahi photo dobara chahiye: uske `.json` se **seed** lo, wahi product / prompt / style / size chuno, Seed box me
+number daalo.
+
+## Run workflow ke boxes
+
+| Box | Matlab |
+|---|---|
+| **Product** | 36 products (School ERP, ChatBox, FoodXtra, MenuXtra, CardXtra, BillXtra … Emitra). Prompt khaali = us product ke 4-6 taiyaar scene |
+| **Your own prompt** | Apna prompt (English). Kai prompt: ` \| ` se alag. Product bhi chuna ho to uska context jud jaata hai |
+| **Style** | photo, cinematic, studio, illustration, 3d, minimal, none |
+| **Who makes it** | `auto` (default): Cloudflare → Gemini → Hugging Face → FLUX Space → Pollinations. Jiska quota khatam, us run me dobara nahi poocha jaata |
+| **Size** | 1280×720 home page (default), 1920×1080 hero, 1024×1024 post, 1080×1920 story, 1200×630 share, 768×1024 portrait |
+| **Pictures per prompt** | Har scene / prompt ki kitni photo (run me total max 20) |
+| **File name / Seed / Model** | Optional |
+
+Har prompt me apne aap ye judta hai: product ka context, style, aur quality words (sharp, natural colours, **no
+text, no letters, no watermark, no logo**). Screen / laptop / phone wale scene me "screen par kuch padhne layak
+nahi" bhi judta hai, kyunki AI galat akshar likhta hai.
 
 ## Providers
 
-| Provider | Key | Free? | Kab use kare |
+| Provider | Key | Free? | Note |
 |---|---|---|---|
-| **`flux` (default, sabse achhi)** | Kuch nahi chahiye | Haan. FLUX.1-schnell ka Hugging Face Space (ZeroGPU); bina login har IP ko roz ~2 minute GPU milta hai, ek image ~kuch second. Test 28 Nov 2026: 1280×704 (size 32 ke guna me), saaf, logo nahi | Website, home page, posts |
-| `pollinations` (default) | Kuch nahi chahiye | Haan, Classic API free hai, bina sign-up (rate limit hai). Test 28 Nov 2026: 1024 maanga, **768×768** mila, neeche-daayein **pollinations.ai watermark**, quality draft jaisi. **Logo apne aap kat jaata hai** (neeche dekho) | Idea / draft, jaldi ka kaam |
-| `pollinations` + `POLLINATIONS_KEY` | `sk_...` key, enter.pollinations.ai se | Sign-up par kuch free credit, phir paid | Achhe model (GPT Image, Seedream, Flux 2) chahiye tab |
-| `huggingface` | `HF_TOKEN` | **Free account me monthly credit nahi milta** (HF docs, Nov 2026). Credit kharidna ya PRO lena padta hai | Jab HF par credit ho |
-| `auto` | — | — | Pehle Hugging Face (agar `HF_TOKEN` hai), fail ho to Pollinations |
+| **`cloudflare` (sabse achhi)** | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | Haan: roz 10,000 neurons (subah 5:30 India reset) | Default FLUX.2-klein-4b: ~96 square ya ~90 photo 1280×720 roz, size bilkul sahi (max 1920). Model `black-forest-labs/flux-1-schnell`: ~173 roz, hamesha 1024×1024. Run summary me "kitne neurons lage" dikhta hai |
+| `flux` | Nahi chahiye | Haan (Hugging Face Space, roz kuch minute GPU) | 1280×704 jaisa (32 ke guna), building par galat naam likh deta hai |
+| `gemini` | `GEMINI_API_KEY` | **Nahi** (API me image ka free quota 0; billing chahiye) | Billing on ho to ~₹3-11 / photo |
+| `pollinations` | Nahi chahiye | Haan (1 photo / 45 s per IP) | Draft quality; logo apne aap kat jaata hai |
+| `huggingface` | `HF_TOKEN` | Free account me credit nahi | — |
 
-Key kabhi bhi code ya chat me mat likho. Sirf repository **secret** me daalo.
+Keys sirf repo ke **secret** me (Settings → Secrets and variables → Actions). Chat / code me kabhi nahi.
 
-## Aapka kaam (ek baar, phone se)
+## Cloudflare token (phone se, Cloudflare docs ke hisaab se)
 
-1. **Pollinations bina key**: kuch nahi karna. Seedha step "Image banana" par jao.
-2. **Hugging Face token** (sirf agar HF use karna hai):
-   1. huggingface.co par free account banao aur login karo.
-   2. Settings → Access Tokens → **Create new token** → type **Fine-grained**.
-   3. **Make calls to Inference Providers** par tick karo → Create → token copy karo (`hf_...`).
-   4. GitHub par `getxtra-image-maker` repo → **Settings** → **Secrets and variables** → **Actions** →
-      **New repository secret** → Name `HF_TOKEN`, Secret me token paste → **Add secret**.
-3. **Pollinations key** (optional): enter.pollinations.ai/keys par login → **secret key (`sk_`)** banao →
-   upar wale tareeke se secret `POLLINATIONS_KEY` naam se daalo.
-
-## Image banana
-
-1. GitHub app ya browser me `getxtra-image-maker` → **Actions** → left list me **Image maker**.
-2. **Run workflow** dabao.
-3. Bharo:
-   - **What to draw**: prompt, English me best. Jaise `flat orange logo of a food delivery scooter, white background`.
-   - **Who makes it**: `pollinations` / `huggingface` / `auto`.
-   - **Size**: square post, story/reel cover, YouTube thumbnail, website share image, portrait.
-   - **File name** (optional), **Seed** (optional, wahi number = wahi picture), **Model** (optional).
-4. Hara **Run workflow** dabao. 1-2 minute me run hara ho jayega.
-5. Run kholo → summary me **Open** link = image. Ya branch `generated-images` → `images/<aaj ki date>/`.
-
-## Computer / AI se chalana
-
-```bash
-python3 tools/image-gen/gen.py "school building at sunrise, photo" -W 1280 -H 720 -o out/school
-python3 tools/image-gen/gen.py "red rose" -p huggingface -m black-forest-labs/FLUX.1-schnell
-HF_TOKEN=... POLLINATIONS_KEY=... python3 tools/image-gen/gen.py "..." -p auto
-```
-
-Output ke end me ek JSON line aati hai: `{"file": ..., "bytes": ..., "type": ..., "provider": ...}`.
-Size 256–2048 px. Prompt max 2000 characters.
-
-## pollinations.ai logo (bina key)
-
-Free Pollinations har image ke neeche-daayein kone me chhota `pollinations.ai` logo lagata hai. Image maker ab
-image ko ~8% lambi mangwata hai, neeche ki patti (logo wali) kaat deta hai, aur image ko wapas maange gaye shape me
-kar deta hai. Test (28 Nov 2026, 1280×720 maanga): 978×550 mili, 16:9, logo nahi.
-
-- Image maange gaye size se thodi chhoti aati hai (free API khud chhoti bhejta hai).
-- Logo chahiye to Run workflow me **Keep the pollinations.ai logo** par tick karo (script me `--keep-logo`).
-- Isme Pillow lagta hai; workflow khud install karta hai. Computer par: `pip install pillow`.
-
-## Ek run me kai image
-
-- **Pictures per prompt**: 1, 2, 4, 6, 10 ya 20 (ek run me total 20 tak).
-- Kai alag prompt: **What to draw** me ` | ` se alag karo, jaise
-  `school library, realistic photo | school bus at the gate, realistic photo`.
-- Sab image branch `generated-images` me aati hain, aur ek saath ek download (Artifacts → `images-<number>`).
-- Run ki summary me har image ka link hota hai.
-
-## cloudflare (Workers AI, free roz ~96-173 image)
-
-- Secrets: **`CLOUDFLARE_ACCOUNT_ID`** (32 akshar wala Account ID) aur **`CLOUDFLARE_API_TOKEN`**.
-- Free: roz 10,000 neurons, subah 5:30 (India) reset. Cloudflare docs (Nov 2026) ke hisaab se:
-  - default `flux-2-klein-4b`: ~96 square (1024×1024) image roz, size chun sakte ho.
-  - Model box me `black-forest-labs/flux-1-schnell`: ~173 roz, lekin hamesha 1024×1024.
-- Limit khatam: `today's free 10,000 neurons are used up`. Agle din chalao ya `flux` chuno.
-
-Token banana (phone se, Cloudflare docs ke hisaab se):
 1. dash.cloudflare.com/sign-up par free account banao (email verify karo), phir login karo.
 2. Menu → **AI** → **Workers AI** page kholo → **Use REST API** dabao.
 3. **Create a Workers AI API Token** → bhari hui jaankari dekho → **Create API Token** → **Copy API Token**
@@ -89,34 +60,36 @@ Token banana (phone se, Cloudflare docs ke hisaab se):
 4. Repo → Settings → Secrets and variables → Actions → **New repository secret**: `CLOUDFLARE_ACCOUNT_ID` aur
    `CLOUDFLARE_API_TOKEN` (do alag secret).
 
-## gemini (Google Nano Banana, sabse achhi quality)
+## Computer / AI se chalana
 
-- Secret: **`GEMINI_API_KEY`** (Google AI Studio → Get API key). Key chat me ya code me kabhi mat daalo.
-- Model khud chunta hai (jo key chala sake): gemini-3.1-flash-image → gemini-3.1-flash-lite-image →
-  gemini-2.5-flash-image → gemini-3-pro-image. **Model** box me naam likh ke khud bhi chun sakte ho.
-- Size ko nazdeeki shape me badalta hai (1:1, 16:9, 9:16, 4:3, 3:4 ...).
-- **Paisa:** Nov 2026 ki jaankari ke hisaab se Google ke API me image models ka free quota nahi hai. Billing on
-  nahi hai to error aayega: `this key has no free image quota`. Billing on ho to lagbhag $0.03–0.13 per image
-  (model ke hisaab se). AI Studio me budget / spend limit zaroor lagao.
+```bash
+pip install pillow gradio_client          # web copies + flux
+python3 tools/image-gen/gen.py --list     # products aur styles
+python3 tools/image-gen/gen.py --product school-erp --web -o out/school-erp
+python3 tools/image-gen/gen.py "school bus at the gate" --product school-erp --style cinematic -n 3 --web
+python3 tools/image-gen/gen.py "red rose on a table" --raw -p flux -W 1024 -H 1024
+```
 
-## flux ke tips
+Har photo ki ek JSON line stdout par aati hai (wahi record jo `.json` me hai). `--raw` = prompt waisa hi bhejo.
 
-- FLUX building par apne aap **galat spelling wala naam** likh deta hai ("IRBIAL INDIIA SCHOOL"). "no signboard"
-  likhne se bhi nahi rukta. Building wali photo me naam wali jagah crop kar do, ya aisi photo lo jisme building ka
-  saamne ka hissa na ho (classroom, library, ground).
-- Log aur chehre achhe bante hain (classroom test: bachche haath uthaye, teacher smart board ke paas).
-- Space kabhi band / busy ho to `pollinations` chuno, ya `auto` (pehle flux, phir pollinations).
-- Script ke liye: `pip install gradio_client`.
+## Naya product / scene jodna
+
+`presets.json` → `products` me ek entry: `name`, `context` (kaun / kahan), `scenes` (har scene = ek photo; koi
+likha hua text mat maango). Workflow ke **Product** list me slug bhi jodo (`.github/workflows/image-gen.yml`).
 
 ## Galti aaye to
 
-- `HTTP 429`: bahut jaldi-jaldi chala diya. 1 minute ruk kar dobara chalao (script khud 2 baar retry karti hai).
-- `Hugging Face: no credits left (HTTP 402)`: HF account me credit nahi hai. `pollinations` chuno.
-- `token refused (401/403)`: token me Inference Providers permission nahi hai, naya token banao.
-- `HF_TOKEN is not set`: secret ka naam bilkul `HF_TOKEN` hona chahiye.
+- `today's free 10,000 neurons are used up`: Cloudflare ka aaj ka quota khatam; `auto` khud agle provider par jaata hai.
+- `HTTP 429` / `FREE_LIMIT` (Pollinations): script khud ruk kar dobara try karti hai.
+- `this key has no free image quota` (Gemini): billing chahiye.
+- `token refused (401/403)`: token galat ya permission kam.
+- Kuch photo nahi bani to run ke log me `not made:` ke neeche wajah likhi hoti hai; baaki photo phir bhi save hoti hain.
 
 ## Dhyan rakhe
 
-- Images product cover, post aur thumbnail me use karne se pehle dekh lo: AI kabhi-kabhi text galat likhta hai.
-  Logo / naam wala text baad me alag se lagana behtar hai.
-- Pollinations aur Hugging Face ke niyam aur free limit badalte rehte hain; ye page 28 Nov 2026 ki jaankari par hai.
+- AI kabhi-kabhi kone me ya board par bekaar text likh deta hai (jaise "7:30 AM"). Lagane se pehle dekh lo; zaroorat ho
+  to crop karo ya wahi prompt naye seed se dobara chalao.
+- Model licence: Cloudflare model page FLUX.2-klein ke liye BFL ke terms batata hai. Bechne wale cover / logo me lagane
+  se pehle model ka licence dekh lo. Website demo photo ke liye theek hai.
+- Public repo me photo aur prompt sabko dikhte hain. Prompt me gupt baat mat likho.
+- Free limits badalti rehti hain; ye page 29 Nov 2026 ki jaankari par hai.
