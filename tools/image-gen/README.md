@@ -80,12 +80,12 @@ kar deta hai. Test (28 Nov 2026, 1280×720 maanga): 978×550 mili, 16:9, logo na
   - Model box me `black-forest-labs/flux-1-schnell`: ~173 roz, lekin hamesha 1024×1024.
 - Limit khatam: `today's free 10,000 neurons are used up`. Agle din chalao ya `flux` chuno.
 
-Token banana (phone se):
-1. dash.cloudflare.com par free account banao / login karo.
-2. **Account ID**: dashboard ke home par account ke naam ke paas ⋯ → **Copy account ID**
-   (ya kisi bhi page ke URL me `dash.cloudflare.com/<ye 32 akshar>/...`).
-3. Profile (upar daayein) → **API Tokens** → **Create Token** → **Workers AI** wala template → **Use template** →
-   **Continue to summary** → **Create Token** → token copy karo (dobara nahi dikhega).
+Token banana (phone se, Cloudflare docs ke hisaab se):
+1. dash.cloudflare.com/sign-up par free account banao (email verify karo), phir login karo.
+2. Menu → **AI** → **Workers AI** page kholo → **Use REST API** dabao.
+3. **Create a Workers AI API Token** → bhari hui jaankari dekho → **Create API Token** → **Copy API Token**
+   (token sirf ek baar dikhta hai; khud token banao to `Workers AI - Read` aur `Workers AI - Edit` dono chahiye).
+   Usi page par **Account ID** bhi copy karo (32 akshar).
 4. Repo → Settings → Secrets and variables → Actions → **New repository secret**: `CLOUDFLARE_ACCOUNT_ID` aur
    `CLOUDFLARE_API_TOKEN` (do alag secret).
 
