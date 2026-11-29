@@ -1,0 +1,16 @@
+{
+ "file": "images/chatbox/2026-11-29/chatbox-contact-sales-050103.jpg",
+ "bytes": 540057,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "friendly sales manager on a video call with a business client in a modern office, laptop and phone on the desk",
+ "final_prompt": "friendly sales manager on a video call with a business client in a modern office, laptop and phone on the desk, small Indian business using WhatsApp chat on a smartphone, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "chatbox",
+ "style": "photo",
+ "seed": 1305632084,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/chatbox/2026-11-29/chatbox-contact-sales-050103-web.webp",
+ "thumb": "images/chatbox/2026-11-29/chatbox-contact-sales-050103-thumb.webp",
+ "time": "2026-11-29T05:01:10Z"
+}
