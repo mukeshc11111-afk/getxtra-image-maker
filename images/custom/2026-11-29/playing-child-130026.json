@@ -1,0 +1,16 @@
+{
+ "file": "images/custom/2026-11-29/playing-child-130026.jpg",
+ "bytes": 728884,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "A cheerful little child playing with a bright red ball in a sunny green park, laughing, running, candid joyful moment",
+ "final_prompt": "A cheerful little child playing with a bright red ball in a sunny green park, laughing, running, candid joyful moment, realistic DSLR photo, natural light, shallow depth of field, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "",
+ "style": "photo",
+ "seed": 2011923356,
+ "asked": "1024x1024",
+ "made": "1024x1024",
+ "web": "images/custom/2026-11-29/playing-child-130026-web.webp",
+ "thumb": "images/custom/2026-11-29/playing-child-130026-thumb.webp",
+ "time": "2026-11-29T13:00:33Z"
+}
