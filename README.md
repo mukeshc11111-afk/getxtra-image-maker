@@ -1,8 +1,15 @@
 # Product Demo Image Generator — gallery
 
-16 pictures. Newest first, the latest 12 of each product. Made by **Actions → Product Demo Image Generator**. Every picture: **web** = WebP for the site, **full** = original, **info** = prompt, seed and model (same seed + prompt + model = same picture).
+18 pictures. Newest first, the latest 12 of each product. Made by **Actions → Product Demo Image Generator**. Every picture: **web** = WebP for the site, **full** = original, **info** = prompt, seed and model (same seed + prompt + model = same picture).
 
-Products: [ChatBox (WhatsApp bot & marketing)](#chatbox) · [School ERP](#school-erp)
+Products: [custom](#custom) · [ChatBox (WhatsApp bot & marketing)](#chatbox) · [School ERP](#school-erp)
+
+<a id="custom"></a>
+## custom (2)
+
+|   |   |   |
+|---|---|---|
+| <img src="images/custom/2026-11-29/chatbox-broadcast-050127-02-thumb.webp" width="240" alt="new stock of boxed TVs and home appliances arriving at an Indian electronics sho"><br>[web](images/custom/2026-11-29/chatbox-broadcast-050127-02-web.webp) · [full](images/custom/2026-11-29/chatbox-broadcast-050127-02.jpg) · [info](images/custom/2026-11-29/chatbox-broadcast-050127-02.json)<br><sub>1024x1024 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/custom/2026-11-29/chatbox-broadcast-050127-01-thumb.webp" width="240" alt="electronics shop decorated for Diwali with glowing diyas and string lights, TVs "><br>[web](images/custom/2026-11-29/chatbox-broadcast-050127-01-web.webp) · [full](images/custom/2026-11-29/chatbox-broadcast-050127-01.jpg) · [info](images/custom/2026-11-29/chatbox-broadcast-050127-01.json)<br><sub>1024x1024 · cloudflare (flux-2-klein-4b)</sub> |   |
 
 <a id="chatbox"></a>
 ## ChatBox (WhatsApp bot & marketing) (10)
