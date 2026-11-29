@@ -1,0 +1,17 @@
+{
+ "file": "images/gym/2026-11-29/gym-131336-02.jpg",
+ "bytes": 340455,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "trainer helping a member with weights",
+ "final_prompt": "trainer helping a member with weights, Indian fitness gym, ultra realistic professional photograph, crisp fine details, natural light, soft background blur, ultra detailed, crisp sharp focus, rich natural colours, professional composition, perfect exposure, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "gym",
+ "style": "photo",
+ "enhanced": true,
+ "seed": 739791117,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/gym/2026-11-29/gym-131336-02-web.webp",
+ "thumb": "images/gym/2026-11-29/gym-131336-02-thumb.webp",
+ "time": "2026-11-29T13:13:50Z"
+}

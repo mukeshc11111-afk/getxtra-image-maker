@@ -1,0 +1,17 @@
+{
+ "file": "images/gym/2026-11-29/gym-131336-01.jpg",
+ "bytes": 388561,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "modern gym with members training on machines, bright",
+ "final_prompt": "modern gym with members training on machines, bright, Indian fitness gym, ultra realistic professional photograph, crisp fine details, natural light, soft background blur, ultra detailed, crisp sharp focus, rich natural colours, professional composition, perfect exposure, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "gym",
+ "style": "photo",
+ "enhanced": true,
+ "seed": 594793416,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/gym/2026-11-29/gym-131336-01-web.webp",
+ "thumb": "images/gym/2026-11-29/gym-131336-01-thumb.webp",
+ "time": "2026-11-29T13:13:44Z"
+}

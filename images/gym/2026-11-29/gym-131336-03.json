@@ -1,0 +1,17 @@
+{
+ "file": "images/gym/2026-11-29/gym-131336-03.jpg",
+ "bytes": 293976,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "gym reception with a member checking in on a tablet",
+ "final_prompt": "gym reception with a member checking in on a tablet, Indian fitness gym, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, ultra realistic professional photograph, crisp fine details, natural light, soft background blur, ultra detailed, crisp sharp focus, rich natural colours, professional composition, perfect exposure, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "gym",
+ "style": "photo",
+ "enhanced": true,
+ "seed": 360327641,
+ "asked": "1280x720",
+ "made": "1280x720",
+ "web": "images/gym/2026-11-29/gym-131336-03-web.webp",
+ "thumb": "images/gym/2026-11-29/gym-131336-03-thumb.webp",
+ "time": "2026-11-29T13:14:00Z"
+}

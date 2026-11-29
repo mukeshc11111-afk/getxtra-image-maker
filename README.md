@@ -1,8 +1,16 @@
 # Product Demo Image Generator — gallery
 
-33 pictures. Newest first, the latest 12 of each product. Made by **Actions → Product Demo Image Generator**. Every picture: **web** = WebP for the site, **full** = original, **info** = prompt, seed and model (same seed + prompt + model = same picture).
+37 pictures. Newest first, the latest 12 of each product. Made by **Actions → Product Demo Image Generator**. Every picture: **web** = WebP for the site, **full** = original, **info** = prompt, seed and model (same seed + prompt + model = same picture).
 
-Products: [custom](#custom) · [ChatBox (WhatsApp bot & marketing)](#chatbox) · [School ERP](#school-erp)
+Products: [Gym Management](#gym) · [custom](#custom) · [ChatBox (WhatsApp bot & marketing)](#chatbox) · [School ERP](#school-erp)
+
+<a id="gym"></a>
+## Gym Management (4)
+
+|   |   |   |
+|---|---|---|
+| <img src="images/gym/2026-11-29/gym-131336-04-thumb.webp" width="240" alt="group fitness class with mats and music"><br>[web](images/gym/2026-11-29/gym-131336-04-web.webp) · [full](images/gym/2026-11-29/gym-131336-04.jpg) · [info](images/gym/2026-11-29/gym-131336-04.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/gym/2026-11-29/gym-131336-03-thumb.webp" width="240" alt="gym reception with a member checking in on a tablet"><br>[web](images/gym/2026-11-29/gym-131336-03-web.webp) · [full](images/gym/2026-11-29/gym-131336-03.jpg) · [info](images/gym/2026-11-29/gym-131336-03.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> | <img src="images/gym/2026-11-29/gym-131336-02-thumb.webp" width="240" alt="trainer helping a member with weights"><br>[web](images/gym/2026-11-29/gym-131336-02-web.webp) · [full](images/gym/2026-11-29/gym-131336-02.jpg) · [info](images/gym/2026-11-29/gym-131336-02.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> |
+| <img src="images/gym/2026-11-29/gym-131336-01-thumb.webp" width="240" alt="modern gym with members training on machines, bright"><br>[web](images/gym/2026-11-29/gym-131336-01-web.webp) · [full](images/gym/2026-11-29/gym-131336-01.jpg) · [info](images/gym/2026-11-29/gym-131336-01.json)<br><sub>1280x720 · cloudflare (flux-2-klein-4b)</sub> |   |   |
 
 <a id="custom"></a>
 ## custom (15)
