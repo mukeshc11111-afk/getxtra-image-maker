@@ -1,0 +1,16 @@
+{
+ "file": "images/custom/2026-11-29/chatbox-catalog-050139-01.jpg",
+ "bytes": 523677,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "blue cotton shirt for men, neatly folded",
+ "final_prompt": "blue cotton shirt for men, neatly folded, clean studio product photo, soft shadows, plain light background, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "",
+ "style": "studio",
+ "seed": 1169151781,
+ "asked": "1024x1024",
+ "made": "1024x1024",
+ "web": "images/custom/2026-11-29/chatbox-catalog-050139-01-web.webp",
+ "thumb": "images/custom/2026-11-29/chatbox-catalog-050139-01-thumb.webp",
+ "time": "2026-11-29T05:01:47Z"
+}

@@ -1,0 +1,16 @@
+{
+ "file": "images/custom/2026-11-29/chatbox-catalog-050139-06.jpg",
+ "bytes": 440526,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "mixer grinder with three steel jars",
+ "final_prompt": "mixer grinder with three steel jars, clean studio product photo, soft shadows, plain light background, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "",
+ "style": "studio",
+ "seed": 298901125,
+ "asked": "1024x1024",
+ "made": "1024x1024",
+ "web": "images/custom/2026-11-29/chatbox-catalog-050139-06-web.webp",
+ "thumb": "images/custom/2026-11-29/chatbox-catalog-050139-06-thumb.webp",
+ "time": "2026-11-29T05:02:25Z"
+}

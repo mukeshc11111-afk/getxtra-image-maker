@@ -1,0 +1,16 @@
+{
+ "file": "images/custom/2026-11-29/chatbox-catalog-050139-02.jpg",
+ "bytes": 276035,
+ "type": "image/jpeg",
+ "provider": "cloudflare (flux-2-klein-4b)",
+ "prompt": "43 inch LED smart TV, front view, dark screen with a soft colourful glow",
+ "final_prompt": "43 inch LED smart TV, front view, dark screen with a soft colourful glow, screens glowing softly with abstract colourful charts and cards, nothing readable on screen, clean studio product photo, soft shadows, plain light background, high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+ "product": "",
+ "style": "studio",
+ "seed": 1572826665,
+ "asked": "1024x1024",
+ "made": "1024x1024",
+ "web": "images/custom/2026-11-29/chatbox-catalog-050139-02-web.webp",
+ "thumb": "images/custom/2026-11-29/chatbox-catalog-050139-02-thumb.webp",
+ "time": "2026-11-29T05:01:54Z"
+}
