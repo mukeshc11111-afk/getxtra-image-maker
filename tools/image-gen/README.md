@@ -32,11 +32,13 @@ number daalo.
 | **Who makes it** | `auto` (default): Cloudflare → Gemini → Hugging Face → FLUX Space → Pollinations. Jiska quota khatam, us run me dobara nahi poocha jaata |
 | **Size** | 1280×720 home page (default), 1920×1080 hero, 1024×1024 post, 1080×1920 story, 1200×630 share, 768×1024 portrait |
 | **Pictures per prompt** | Har scene / prompt ki kitni photo (run me total max 20) |
+| **Enhance** | `yes` (default): har photo par finishing pass — thoda colour + contrast, phir halka sharpen. Photo saaf-saaf dikhti hai. `no` = jaisi AI ne banai, waisi hi |
 | **File name / Seed / Model** | Optional |
 
-Har prompt me apne aap ye judta hai: product ka context, style, aur quality words (sharp, natural colours, **no
-text, no letters, no watermark, no logo**). Screen / laptop / phone wale scene me "screen par kuch padhne layak
-nahi" bhi judta hai, kyunki AI galat akshar likhta hai.
+Har prompt me apne aap ye judta hai: product ka context, style, aur quality words (ultra detailed, crisp focus,
+rich colours, **no text, no letters, no watermark, no logo**). Screen / laptop / phone wale scene me "screen par
+kuch padhne layak nahi" bhi judta hai, kyunki AI galat akshar likhta hai. Uske baad enhance pass photo ko aur
+nikharta hai (record `.json` me `"enhanced": true`). Computer se chalate waqt `--no-enhance` se band.
 
 ## Providers
 

@@ -1,7 +1,8 @@
 # Product Demo Image Generator: Actions -> Product Demo Image Generator -> Run workflow.
 # Choose a product (its ready scenes are drawn) or write your own prompt; 1-20 pictures a run.
 # tools/image-gen/gen.py makes them (auto = Cloudflare -> Gemini -> Hugging Face -> FLUX Space -> Pollinations),
-# each with a web copy (WebP), a thumbnail and a record (prompt, seed, model). They are saved on the branch
+# each finished with a gentle enhance pass (colour, contrast, sharpen; box "enhance" = no turns it off) and saved
+# with a web copy (WebP), a thumbnail and a record (prompt, seed, model). They are saved on the branch
 # generated-images (images/<product>/<date>/), whose README.md is the gallery, and as one download (artifact).
 # Secrets: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN, GEMINI_API_KEY, HF_TOKEN, POLLINATIONS_KEY (all optional).
 name: Product Demo Image Generator
@@ -79,6 +80,11 @@ on:
         type: choice
         options: ['1', '2', '3', '4', '6', '10', '20']
         default: '1'
+      enhance:
+        description: 'Finishing pass (colour + contrast + sharpen); makes pictures crisper'
+        type: choice
+        options: ['yes', 'no']
+        default: 'yes'
       name:
         description: 'File name (letters, numbers, -). Empty = product or prompt'
         required: false
@@ -111,6 +117,7 @@ jobs:
           PROVIDER: ${{ inputs.provider }}
           SIZE: ${{ inputs.size }}
           COUNT: ${{ inputs.count }}
+          ENHANCE: ${{ inputs.enhance }}
           NAME: ${{ inputs.name }}
           SEED: ${{ inputs.seed }}
           MODEL: ${{ inputs.model }}
@@ -129,6 +136,7 @@ jobs:
           slug="${slug:-image}-$(date -u +%H%M%S)"
           args=(-p "$PROVIDER" -W "$w" -H "$h" -n "$COUNT" --style "$STYLE" --web -o "out/$slug")
           [ -n "$PRODUCT" ] && args+=(--product "$PRODUCT")
+          [ "$ENHANCE" = "no" ] && args+=(--no-enhance)
           if [ -n "$SEED" ]; then
             case "$SEED" in *[!0-9]*) echo "::error::Seed must be a number"; exit 1;; esac
             args+=(-s "$SEED")

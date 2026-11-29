@@ -10,7 +10,12 @@ Providers
   auto          Hugging Face when HF_TOKEN is set and it works, otherwise Pollinations.
 
 Keys are read only from the environment and are never printed.
-Only the Python standard library is used, except for the logo strip below (Pillow).
+Finishing pass (Pillow, on by default; --no-enhance turns it off)
+  Every picture gets a gentle enhance after it is made: a little more colour and contrast, then a soft
+  sharpen (unsharp mask). It makes AI pictures visibly crisper; the picture itself is not changed.
+  The record (.json) notes "enhanced": true/false.
+
+Only the Python standard library is used, except for the logo strip and the enhance pass (Pillow).
 
 Pollinations logo (free Classic API only)
   The Classic API puts a small "pollinations.ai" logo in the bottom-right corner. By default the image is asked
@@ -104,6 +109,31 @@ def check_image(ctype, body):
     if len(body) < 100:
         raise GenError("image is empty")
     return ctype, body
+
+
+def enhance_image(ctype, body):
+    """Gentle finishing pass (Pillow): a little more colour and contrast, then a soft sharpen.
+    Makes AI pictures visibly crisper without changing what they show. Returns (ctype, body)."""
+    try:
+        from PIL import Image, ImageEnhance, ImageFilter
+    except ImportError:
+        raise GenError("the enhance pass needs Pillow: pip install pillow (or use --no-enhance)")
+    im = Image.open(BytesIO(body))
+    im.load()
+    im = im.convert("RGB")
+    im = ImageEnhance.Color(im).enhance(1.07)        # richer colours
+    im = ImageEnhance.Contrast(im).enhance(1.05)     # a little depth
+    im = ImageEnhance.Brightness(im).enhance(1.01)   # tiny lift
+    im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=65, threshold=2))
+    buf = BytesIO()
+    if ctype == "image/png":
+        im.save(buf, "PNG", optimize=True)
+    elif ctype == "image/webp":
+        im.save(buf, "WEBP", quality=94, method=6)
+    else:
+        im.save(buf, "JPEG", quality=95, optimize=True)
+        ctype = "image/jpeg"
+    return ctype, buf.getvalue()
 
 
 def cut_logo(ctype, body, width, height):
@@ -337,6 +367,9 @@ def gemini(prompt, width, height, seed, model):
         cfg = {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}
         if seed is not None:
             cfg["seed"] = seed
+        # Nano Banana Pro (gemini-3-pro-image) takes 1K/2K/4K; flash image models are 1K only
+        if "pro-image" in model:
+            cfg["imageConfig"]["imageSize"] = "2K" if max(width, height) > 1024 else "1K"
         body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                            "generationConfig": cfg}).encode()
         url = f"{GEMINI_BASE}/models/{urllib.parse.quote(model, safe='-.')}:generateContent"
@@ -468,6 +501,8 @@ def main():
     ap.add_argument("-m", "--model", default="", help="model name (empty = the provider's default)")
     ap.add_argument("-o", "--out", default="image", help="output path without extension")
     ap.add_argument("--web", action="store_true", help="also write <name>-web.webp and <name>-thumb.webp (Pillow)")
+    ap.add_argument("--no-enhance", action="store_true",
+                    help="skip the finishing pass (colour + contrast + sharpen, Pillow)")
     ap.add_argument("--keep-logo", action="store_true", help="keep the Pollinations logo strip (free API)")
     ap.add_argument("--list", action="store_true", help="print the products and styles, then stop")
     a = ap.parse_args()
@@ -516,6 +551,13 @@ def main():
         except GenError as e:
             failed.append(f"[{k}] {e}")
             continue
+        enhanced = False
+        if not a.no_enhance:
+            try:
+                ctype, data = enhance_image(ctype, data)
+                enhanced = True
+            except GenError as e:
+                print(f"  enhance skipped: {e}", file=sys.stderr)
         path = (base if len(jobs) == 1 else f"{base}-{k:02d}") + TYPES[ctype]
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "wb") as f:
@@ -524,6 +566,7 @@ def main():
         record = {
             "file": path, "bytes": len(data), "type": ctype, "provider": used, "prompt": text,
             "final_prompt": final, "product": a.product if product else "", "style": style or "",
+            "enhanced": enhanced,
             "seed": seed if prov in ("cloudflare", "flux", "pollinations", "huggingface", "gemini") else None,
             "asked": f"{a.width}x{a.height}", "made": extra.get("size", ""),
             "web": extra.get("web", ""), "thumb": extra.get("thumb", ""),

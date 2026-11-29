@@ -1,14 +1,14 @@
 {
   "_about": "Product Demo Image Generator presets. Each product: name, context (who / where, added to every prompt) and scenes (one picture each). Scenes avoid readable text: AI models write made-up letters.",
-  "quality": "high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+  "quality": "ultra detailed, crisp sharp focus, rich natural colours, professional composition, perfect exposure, no text, no letters, no words, no numbers, no watermark, no logo",
   "screen": "screens glowing softly with abstract colourful charts and cards, nothing readable on screen",
   "styles": {
-    "photo": "realistic DSLR photo, natural light, shallow depth of field",
-    "cinematic": "cinematic photo, warm golden light, soft contrast, film look",
-    "studio": "clean studio product photo, soft shadows, plain light background",
-    "illustration": "modern flat vector illustration, clean shapes, soft gradients, friendly",
-    "3d": "soft 3D render, clay style, pastel colours, isometric view",
-    "minimal": "minimal photo, lots of empty space, calm muted colours"
+    "photo": "ultra realistic professional photograph, crisp fine details, natural light, soft background blur",
+    "cinematic": "cinematic film still, dramatic warm golden light, soft shadows, movie colour grading",
+    "studio": "premium studio product photo, softbox lighting, soft shadows, seamless light background, commercial quality",
+    "illustration": "modern flat vector illustration, clean geometric shapes, soft gradients, vibrant friendly palette, award-winning design",
+    "3d": "soft 3D render, clay style, pastel colours, isometric view, high quality render",
+    "minimal": "minimal aesthetic photo, generous negative space, calm muted colours, soft diffused light"
   },
   "products": {
     "school-erp": {"name": "School ERP", "context": "modern Indian school, students in neat uniforms", "scenes": [
