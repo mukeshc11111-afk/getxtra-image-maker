@@ -1,6 +1,8 @@
-# GetXtra Image maker
+# Product Demo Image Generator (GetXtra)
 
-Free AI images from a text prompt, made by GitHub Actions: **Actions → Image maker → Run workflow**.
-Providers: Cloudflare Workers AI, FLUX.1-schnell Space, Pollinations.ai, Gemini, Hugging Face.
+AI demo photos for the home pages of GetXtra products, made by GitHub Actions:
+**Actions → Product Demo Image Generator → Run workflow**. Pick a product (36 presets with ready scenes) or write a
+prompt. Providers: Cloudflare Workers AI, FLUX.1-schnell Space, Pollinations.ai, Gemini, Hugging Face.
 
-Steps (Hinglish): [tools/image-gen/README.md](tools/image-gen/README.md). Keys go only into repository secrets.
+- Gallery: branch [generated-images](../../tree/generated-images)
+- Steps (Hinglish): [tools/image-gen/README.md](tools/image-gen/README.md). Keys go only into repository secrets.

@@ -1,0 +1,217 @@
+{
+  "_about": "Product Demo Image Generator presets. Each product: name, context (who / where, added to every prompt) and scenes (one picture each). Scenes avoid readable text: AI models write made-up letters.",
+  "quality": "high detail, sharp focus, natural colours, balanced professional composition, no text, no letters, no words, no numbers, no watermark, no logo",
+  "screen": "screens glowing softly with abstract colourful charts and cards, nothing readable on screen",
+  "styles": {
+    "photo": "realistic DSLR photo, natural light, shallow depth of field",
+    "cinematic": "cinematic photo, warm golden light, soft contrast, film look",
+    "studio": "clean studio product photo, soft shadows, plain light background",
+    "illustration": "modern flat vector illustration, clean shapes, soft gradients, friendly",
+    "3d": "soft 3D render, clay style, pastel colours, isometric view",
+    "minimal": "minimal photo, lots of empty space, calm muted colours"
+  },
+  "products": {
+    "school-erp": {"name": "School ERP", "context": "modern Indian school, students in neat uniforms", "scenes": [
+      "bright classroom, wide shot from the back, students raising hands, teacher at a large smart board",
+      "school building with a green lawn and palm trees, students walking with school bags, morning",
+      "school office, principal and an office staff member looking at a laptop together, smiling",
+      "parent and child at the school reception, receptionist helping with a tablet",
+      "computer lab, students working on computers, teacher helping one student",
+      "school library, students reading at long wooden tables, tall bookshelves"]},
+    "chatbox": {"name": "ChatBox (WhatsApp bot & marketing)", "context": "small Indian business using WhatsApp chat on a smartphone", "scenes": [
+      "shop owner smiling at a smartphone with chat bubbles on screen, shop shelves behind",
+      "customer at home ordering from a phone, chat conversation on the phone screen",
+      "small office team answering customer chats on laptops and phones",
+      "close-up of hands holding a smartphone with a green chat app, coffee cup on a desk",
+      "boutique owner sending product photos to customers from a phone"]},
+    "foodxtra": {"name": "FoodXtra (food delivery)", "context": "Indian food delivery", "scenes": [
+      "delivery rider on a scooter with a food box on a city street, evening lights",
+      "customer at the door receiving a food parcel from a smiling delivery rider",
+      "restaurant kitchen packing food boxes for delivery orders",
+      "family at home enjoying delivered Indian food on a dining table",
+      "top view of biryani, paneer tikka, naan and drinks in delivery boxes"]},
+    "menuxtra": {"name": "MenuXtra (QR menu & table ordering)", "context": "Indian restaurant, dine-in", "scenes": [
+      "guest scanning a small QR table tent with a phone at a restaurant table, warm light",
+      "waiter bringing plates of Indian food to a family table",
+      "busy restaurant kitchen with chefs plating dishes, order tickets on a rail",
+      "cosy restaurant interior with tables, plants and warm lamps, evening",
+      "friends at a cafe table looking at a digital menu on a phone together"]},
+    "cardxtra": {"name": "CardXtra (digital business card)", "context": "Indian professionals networking", "scenes": [
+      "two professionals exchanging contact by tapping phones together at an event",
+      "elegant printed business cards fanned out on a wooden desk with a phone and a plant",
+      "young entrepreneur showing a digital profile on a phone to a client in a cafe",
+      "doctor in a clinic handing a card with a QR code to a patient",
+      "business meeting handshake in a modern office, phones on the table"]},
+    "billxtra": {"name": "BillXtra (GST billing)", "context": "Indian small business accounts", "scenes": [
+      "shopkeeper printing a bill at a shop counter for a customer",
+      "accountant working on a laptop with a calculator and receipts on the desk",
+      "small business owner checking sales on a tablet in a warehouse",
+      "customer paying by scanning a UPI QR code at a shop counter",
+      "neat desk with a laptop, printed invoices, a pen and a cup of tea"]},
+    "classixtra": {"name": "ClassiXtra (classified ads)", "context": "Indian buyers and sellers", "scenes": [
+      "young man photographing a used bike with his phone to sell it",
+      "couple looking at a second-hand sofa in a living room with the seller",
+      "two people meeting to hand over a used smartphone in a park",
+      "person browsing listings of cars and furniture on a phone at home",
+      "family checking a used car outside a house with the seller"]},
+    "listxtra": {"name": "ListXtra (business directory)", "context": "Indian city local businesses", "scenes": [
+      "busy Indian market street with many shop fronts, evening lights",
+      "woman searching for a nearby salon on a phone in a city street",
+      "cafe owner standing proudly at the door of a small cafe",
+      "city map with location pins on a tablet held by a traveller",
+      "family choosing a restaurant on a phone while walking in a mall"]},
+    "jobxtra": {"name": "JobXtra (job portal)", "context": "Indian job seekers and employers", "scenes": [
+      "young woman in a job interview in a modern office, two interviewers smiling",
+      "graduate applying for jobs on a laptop at home",
+      "HR manager reviewing candidate profiles on a large monitor",
+      "group of new employees on their first day in a bright office",
+      "handshake after a successful interview in an office lobby"]},
+    "genxtra": {"name": "GenXtra (AI content, image & voice)", "context": "creators using AI tools", "scenes": [
+      "content creator at a desk with two monitors and a microphone, creative studio",
+      "designer looking at colourful AI artworks on a large screen",
+      "podcaster recording a voice in a small home studio with a microphone",
+      "marketing team brainstorming with laptops and colourful sticky notes",
+      "close-up of a laptop showing abstract colourful generated images"]},
+    "smmxtra": {"name": "SMMXtra (SMM panel)", "context": "social media growth business", "scenes": [
+      "young marketer checking social media growth on a phone and laptop",
+      "influencer filming a video with a ring light in a bedroom studio",
+      "digital agency desk with several phones and a laptop",
+      "close-up of a phone with likes and hearts floating above it, abstract",
+      "small team celebrating rising numbers on a big office screen"]},
+    "facextra": {"name": "FaceXtra (AI Instagram posts from one photo)", "context": "Instagram creator", "scenes": [
+      "stylish young Indian woman posing for a selfie in a city cafe",
+      "grid of colourful lifestyle photos of one smiling person on a phone",
+      "creator editing a portrait on a laptop in a bright room",
+      "young man in travel outfit posing at a scenic hill viewpoint",
+      "phone on a tripod filming a creator recording a reel at home"]},
+    "get-ai": {"name": "Get-AI (own AI chat website)", "context": "people asking questions to an AI chat", "scenes": [
+      "student asking a question to an AI chat on a laptop at night, desk lamp",
+      "office worker typing to a chat assistant on a laptop, coffee mug",
+      "friendly abstract robot assistant glowing softly beside a laptop",
+      "teacher using a chat assistant on a tablet to plan a lesson",
+      "small business owner chatting with an AI helper on a phone"]},
+    "getshorts": {"name": "GetShorts (photo, reels & stories app)", "context": "young Indians on a social video app", "scenes": [
+      "friends laughing while watching short videos on a phone",
+      "dancer recording a short video on a rooftop at sunset",
+      "creator holding a phone vertically to film a cooking reel",
+      "hands scrolling vertical videos on a phone, cafe background",
+      "group selfie of college friends on a campus lawn"]},
+    "shortxtra": {"name": "SHORTxtra (URL shortener)", "context": "digital marketing", "scenes": [
+      "marketer sharing a short link from a phone, laptop with charts behind",
+      "abstract glowing chain link connecting a phone and a laptop",
+      "printed poster with a QR code on a cafe wall being scanned by a phone",
+      "analytics desk with charts on a monitor and a plant",
+      "team planning a campaign around a laptop in a bright office"]},
+    "socialxtra": {"name": "SocialXtra (AI social media desk)", "context": "brand social media team", "scenes": [
+      "social media manager planning posts on a big monitor with a calendar of cards",
+      "small team reviewing colourful post designs on laptops",
+      "phone on a stand showing a brand post, products around it",
+      "abstract helpful AI agents as soft glowing shapes around a laptop",
+      "brand owner approving posts on a tablet in a cafe"]},
+    "telextra": {"name": "TeleXtra (Telegram bots & channels)", "context": "business using Telegram on phones", "scenes": [
+      "admin managing chat channels on a laptop and phone, blue light",
+      "close-up of a phone with blue chat bubbles and a paper plane icon, abstract",
+      "online teacher sending notes to a group from a phone",
+      "trader reading channel updates on a phone and two monitors",
+      "community manager smiling at a phone in a co-working space"]},
+    "tools": {"name": "GetXtra Tools (PDF & image tools)", "context": "office work with documents", "scenes": [
+      "person merging documents on a laptop, papers and folders on the desk",
+      "student converting notes on a laptop in a library",
+      "office desk with a laptop, printer and neat stacks of paper",
+      "close-up of hands signing a document on a tablet",
+      "freelancer compressing photos on a laptop by a window"]},
+    "reviewxtra": {"name": "ReviewXtra (Google review QR)", "context": "Indian local business and happy customers", "scenes": [
+      "happy customer scanning a QR stand at a salon counter with a phone",
+      "restaurant guest giving five stars on a phone after a meal",
+      "clinic reception with a small QR stand and a smiling receptionist",
+      "gym owner showing good reviews on a tablet to a member",
+      "shop owner smiling at a phone with golden stars floating above it"]},
+    "ecommerce-multi-vendor": {"name": "Ecommerce Portal (Multi Vendor)", "context": "Indian online marketplace", "scenes": [
+      "online shopper browsing products on a laptop with shopping bags around",
+      "several small sellers packing parcels in their shops",
+      "warehouse with neatly stacked parcels ready to ship",
+      "delivery person handing a parcel to a smiling customer at the door",
+      "seller photographing a handmade product for an online store"]},
+    "ecommerce-single-vendor": {"name": "Ecommerce Portal (Single Vendor)", "context": "one brand's online store", "scenes": [
+      "brand owner packing an order in a small studio with branded boxes",
+      "customer unboxing a parcel at home, happy",
+      "product flat lay of clothes and accessories on a light background",
+      "young woman shopping on a phone on a sofa",
+      "small online shop team checking orders on a laptop"]},
+    "hr": {"name": "HR & Payroll", "context": "Indian office HR team", "scenes": [
+      "HR manager talking with an employee in a bright office",
+      "employee checking in at an office entrance with a phone",
+      "team meeting in a glass meeting room",
+      "accountant preparing salaries on a laptop with printed payslips"]},
+    "pos": {"name": "POS (point of sale)", "context": "Indian retail shop", "scenes": [
+      "cashier billing a customer at a modern shop counter with a touch screen",
+      "customer paying with a UPI QR at a supermarket counter",
+      "shop owner checking stock on a tablet between shelves",
+      "barcode scanner reading a product at a counter, close-up"]},
+    "gym": {"name": "Gym Management", "context": "Indian fitness gym", "scenes": [
+      "modern gym with members training on machines, bright",
+      "trainer helping a member with weights",
+      "gym reception with a member checking in on a tablet",
+      "group fitness class with mats and music"]},
+    "hospital": {"name": "Hospital Management", "context": "Indian hospital", "scenes": [
+      "doctor talking with a patient in a clean consultation room",
+      "hospital reception with a nurse helping a family",
+      "doctor checking reports on a tablet in a corridor",
+      "modern hospital building entrance, morning"]},
+    "restaurant-pos": {"name": "Restaurant POS", "context": "Indian restaurant", "scenes": [
+      "waiter taking an order on a tablet at a family table",
+      "restaurant cashier billing at a counter with a printer",
+      "chefs preparing dishes from order tickets in a kitchen",
+      "busy restaurant at dinner time, warm light"]},
+    "hotel": {"name": "Hotel Management", "context": "Indian hotel", "scenes": [
+      "hotel reception, receptionist giving a key card to a smiling guest",
+      "clean hotel room with a made bed and city view",
+      "housekeeping staff preparing a room",
+      "hotel lobby with sofas and plants, evening"]},
+    "library": {"name": "Library Management", "context": "Indian library", "scenes": [
+      "librarian issuing a book to a student at the desk",
+      "students reading at tables between tall shelves",
+      "person scanning a book barcode at a library counter",
+      "quiet reading room with lamps, evening"]},
+    "advocate": {"name": "Advocate (law office)", "context": "Indian law office", "scenes": [
+      "advocate in a black coat discussing papers with a client in an office",
+      "law office desk with files, books and a laptop",
+      "advocate walking out of a court building with files",
+      "lawyer reviewing case files on a laptop at night"]},
+    "crm": {"name": "CRM", "context": "Indian sales team", "scenes": [
+      "sales team discussing leads around a big monitor",
+      "salesperson calling a customer with a headset and laptop",
+      "manager checking a sales pipeline on a tablet",
+      "handshake closing a deal in a showroom"]},
+    "online-exam": {"name": "Online Exam", "context": "Indian students taking a test online", "scenes": [
+      "student taking an online test on a laptop at home, focused",
+      "computer exam hall with students at screens",
+      "teacher preparing questions on a laptop",
+      "happy student seeing a good result on a phone"]},
+    "online-classes": {"name": "Online Classes", "context": "online learning in India", "scenes": [
+      "teacher teaching live on a laptop with a ring light and whiteboard",
+      "student attending a live class on a laptop with headphones at home",
+      "children learning together on a tablet",
+      "online tutor recording a lesson in a small studio"]},
+    "inventory": {"name": "Inventory Management", "context": "Indian warehouse", "scenes": [
+      "warehouse worker scanning boxes with a handheld scanner",
+      "manager checking stock on a tablet between racks",
+      "neat warehouse racks with labelled boxes",
+      "forklift moving pallets in a big warehouse"]},
+    "real-estate": {"name": "Real Estate", "context": "Indian property market", "scenes": [
+      "agent showing a new apartment to a young couple",
+      "modern apartment buildings with gardens, evening",
+      "family receiving house keys from an agent",
+      "bright empty living room of a new flat"]},
+    "news-portal": {"name": "News Portal", "context": "Indian news media", "scenes": [
+      "journalist typing a news story on a laptop in a newsroom",
+      "reporter with a microphone outside a city building",
+      "person reading news on a phone with morning tea",
+      "busy newsroom with screens and desks"]},
+    "emitra": {"name": "Emitra / CSC centre", "context": "Indian CSC / e-Mitra service centre", "scenes": [
+      "operator helping a villager with a form on a computer at a service centre",
+      "small service centre counter with a printer and a queue of people",
+      "elderly man getting a printed document from a smiling operator",
+      "woman paying an electricity bill at a CSC counter"]}
+  }
+}

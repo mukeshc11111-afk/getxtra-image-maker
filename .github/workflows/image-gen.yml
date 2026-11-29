@@ -1,47 +1,93 @@
-# Image maker: Actions -> Image maker -> Run workflow. Makes 1-20 images from one or more prompts
-# (tools/image-gen/gen.py), saves them on the branch generated-images (images/<date>/<name>.<ext> + prompts.tsv) and
-# as one download (artifact). Secrets: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (cloudflare), GEMINI_API_KEY
-# (gemini), HF_TOKEN (huggingface; optional for flux), POLLINATIONS_KEY (optional).
-name: Image maker
+# Product Demo Image Generator: Actions -> Product Demo Image Generator -> Run workflow.
+# Choose a product (its ready scenes are drawn) or write your own prompt; 1-20 pictures a run.
+# tools/image-gen/gen.py makes them (auto = Cloudflare -> Gemini -> Hugging Face -> FLUX Space -> Pollinations),
+# each with a web copy (WebP), a thumbnail and a record (prompt, seed, model). They are saved on the branch
+# generated-images (images/<product>/<date>/), whose README.md is the gallery, and as one download (artifact).
+# Secrets: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN, GEMINI_API_KEY, HF_TOKEN, POLLINATIONS_KEY (all optional).
+name: Product Demo Image Generator
 on:
   workflow_dispatch:
     inputs:
-      prompt:
-        description: 'What to draw (English works best). Several prompts: separate with " | "'
-        required: true
-      provider:
-        description: 'Who makes it'
+      product:
+        description: 'Product (its ready demo scenes are used when the prompt is empty)'
         type: choice
-        options: [flux, cloudflare, gemini, pollinations, huggingface, auto]
-        default: flux
+        default: 'none (my own prompt)'
+        options:
+          - none (my own prompt)
+          - school-erp
+          - chatbox
+          - foodxtra
+          - menuxtra
+          - cardxtra
+          - billxtra
+          - classixtra
+          - listxtra
+          - jobxtra
+          - genxtra
+          - smmxtra
+          - facextra
+          - get-ai
+          - getshorts
+          - shortxtra
+          - socialxtra
+          - telextra
+          - tools
+          - reviewxtra
+          - ecommerce-multi-vendor
+          - ecommerce-single-vendor
+          - hr
+          - pos
+          - gym
+          - hospital
+          - restaurant-pos
+          - hotel
+          - library
+          - advocate
+          - crm
+          - online-exam
+          - online-classes
+          - inventory
+          - real-estate
+          - news-portal
+          - emitra
+      prompt:
+        description: 'Your own prompt (English). Several: separate with " | ". Empty + product = ready scenes'
+        required: false
+      style:
+        description: 'Style'
+        type: choice
+        options: [photo, cinematic, studio, illustration, 3d, minimal, none]
+        default: photo
+      provider:
+        description: 'Who makes it (auto = best free one that works)'
+        type: choice
+        options: [auto, cloudflare, flux, gemini, pollinations, huggingface]
+        default: auto
       size:
         description: 'Size (width x height)'
         type: choice
         options:
+          - 1280x720 home page / banner / YouTube
+          - 1920x1080 full-width hero
           - 1024x1024 square / post
           - 1080x1920 story / reel cover
-          - 1280x720 YouTube thumbnail / banner
           - 1200x630 website share image
           - 768x1024 portrait
-        default: 1024x1024 square / post
+        default: 1280x720 home page / banner / YouTube
       count:
-        description: 'Pictures per prompt (1-20 in total per run)'
+        description: 'Pictures per prompt / scene (at most 20 in one run)'
         type: choice
-        options: ['1', '2', '4', '6', '10', '20']
+        options: ['1', '2', '3', '4', '6', '10', '20']
         default: '1'
       name:
-        description: 'File name (letters, numbers, -). Empty = from the prompt'
+        description: 'File name (letters, numbers, -). Empty = product or prompt'
         required: false
       seed:
-        description: 'Seed (a number gives the same picture again). Empty = new picture'
+        description: 'Seed (from a picture''s info, to make it again). Empty = new pictures'
         required: false
       model:
-        description: 'Model (empty = default: flux FLUX.1-schnell, cloudflare flux-2-klein-4b)'
+        description: 'Model (empty = default; cloudflare: black-forest-labs/flux-1-schnell for more a day)'
         required: false
-      keep_logo:
-        description: 'Keep the pollinations.ai logo (free Pollinations only; off = the logo strip is cut)'
-        type: boolean
-        default: false
 permissions:
   contents: write
 concurrency:
@@ -50,24 +96,25 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Pillow (to cut the logo strip) and gradio_client (flux Space)
+      - name: Pillow (web copies, logo strip) and gradio_client (FLUX Space)
         run: python3 -m pip install -q pillow gradio_client
-      - name: Make the images
+      - name: Make the pictures
         id: gen
         env:
+          PRODUCT: ${{ inputs.product }}
           PROMPT: ${{ inputs.prompt }}
+          STYLE: ${{ inputs.style }}
           PROVIDER: ${{ inputs.provider }}
           SIZE: ${{ inputs.size }}
           COUNT: ${{ inputs.count }}
           NAME: ${{ inputs.name }}
           SEED: ${{ inputs.seed }}
           MODEL: ${{ inputs.model }}
-          KEEP_LOGO: ${{ inputs.keep_logo }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -75,31 +122,36 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
+          case "$PRODUCT" in none*) PRODUCT="";; esac
+          if [ -z "$PRODUCT" ] && [ -z "$PROMPT" ]; then echo "::error::Choose a product or write a prompt"; exit 1; fi
           wh="${SIZE%% *}"; w="${wh%x*}"; h="${wh#*x}"
-          src="${NAME:-$PROMPT}"
-          slug="$(printf '%s' "$src" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9-' '-' | sed 's/^-*//; s/-*$//' | cut -c1-50)"
+          src="${NAME:-${PRODUCT:-$PROMPT}}"
+          slug="$(printf '%s' "$src" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9-' '-' | sed 's/^-*//; s/-*$//' | cut -c1-40)"
           slug="${slug:-image}-$(date -u +%H%M%S)"
-          args=(-p "$PROVIDER" -W "$w" -H "$h" -n "$COUNT" -o "out/$slug")
+          args=(-p "$PROVIDER" -W "$w" -H "$h" -n "$COUNT" --style "$STYLE" --web -o "out/$slug")
+          [ -n "$PRODUCT" ] && args+=(--product "$PRODUCT")
           if [ -n "$SEED" ]; then
             case "$SEED" in *[!0-9]*) echo "::error::Seed must be a number"; exit 1;; esac
             args+=(-s "$SEED")
           fi
           [ -n "$MODEL" ] && args+=(-m "$MODEL")
-          [ "$KEEP_LOGO" = true ] && args+=(--keep-logo)
           python3 tools/image-gen/gen.py "${args[@]}" -- "$PROMPT" | tee result.jsonl
           echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "group=${PRODUCT:-custom}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: images-${{ github.run_number }}
           path: out/
           retention-days: 30
-      - name: Save on the branch generated-images
+      - name: Save on the branch generated-images and update the gallery
         env:
           DAY: ${{ steps.gen.outputs.day }}
+          GROUP: ${{ steps.gen.outputs.group }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools="$PWD/tools/image-gen"
           cp -r out "$RUNNER_TEMP/out"; cp result.jsonl "$RUNNER_TEMP/result.jsonl"
           if git ls-remote --exit-code --heads origin generated-images >/dev/null; then
             git fetch -q --depth 1 origin generated-images
@@ -108,29 +160,15 @@ jobs:
           else
             git worktree add -q --detach "$RUNNER_TEMP/gi"
             cd "$RUNNER_TEMP/gi"; git checkout -q --orphan generated-images; git rm -rqf . ; git clean -fdq
-            printf '# Generated images\n\nMade by Actions -> Image maker. Code: tools/image-gen on main.\n' > README.md
           fi
-          mkdir -p "images/$DAY"
-          {
-            echo "## Images ready"
-            echo ""
-          } >> "$GITHUB_STEP_SUMMARY"
-          n=0
-          while IFS= read -r line; do
-            file="$(printf '%s' "$line" | python3 -c 'import json,sys;print(json.load(sys.stdin)["file"])')"
-            used="$(printf '%s' "$line" | python3 -c 'import json,sys;print(json.load(sys.stdin)["provider"])')"
-            prompt="$(printf '%s' "$line" | python3 -c 'import json,sys;print(json.load(sys.stdin)["prompt"])')"
-            base="$(basename "$file")"
-            cp "$RUNNER_TEMP/$file" "images/$DAY/$base"
-            printf '%s\t%s\t%s\n' "images/$DAY/$base" "$used" "$prompt" >> "images/$DAY/prompts.tsv"
-            echo "- [$base](https://github.com/${GITHUB_REPOSITORY}/blob/generated-images/images/$DAY/$base) ($used)" >> "$GITHUB_STEP_SUMMARY"
-            n=$((n + 1))
-          done < "$RUNNER_TEMP/result.jsonl"
+          dir="images/$GROUP/$DAY"; mkdir -p "$dir"
+          python3 "$tools/summary.py" "$RUNNER_TEMP/result.jsonl" "$RUNNER_TEMP" "$dir" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          python3 "$tools/gallery.py" . "$tools/presets.json"
           git add -A
-          git commit -q -m "Images: $n ($DAY)"
+          git commit -q -m "Images: $GROUP $DAY (run $GITHUB_RUN_NUMBER)"
           for i in 1 2 3; do
             git push -q origin HEAD:generated-images && break
             git pull -q --rebase origin generated-images
           done
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "All $n in one download: Artifacts below (images-${GITHUB_RUN_NUMBER})" >> "$GITHUB_STEP_SUMMARY"
+          echo "Gallery: https://github.com/$GITHUB_REPOSITORY/tree/generated-images · all files in one download: Artifacts (images-$GITHUB_RUN_NUMBER)" >> "$GITHUB_STEP_SUMMARY"
