@@ -52,7 +52,7 @@ jobs:
         run: |
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of compact "$REEL.mp4" | tee probe.txt
           ffmpeg -v error -y -i "$REEL.mp4" -vf "fps=2,scale=180:320,tile=8x4" -q:v 3 sheet%02d.jpg
-          ffmpeg -v error -y -i "$REEL.mp4" -af ebur128 -f null - 2>&1 | grep -A3 "Integrated" | tee loudness.txt
+          ffmpeg -hide_banner -nostats -y -i "$REEL.mp4" -af ebur128 -f null - 2>&1 | grep -A3 "Integrated" | tee loudness.txt
           rm -rf aud silent.mp4
       - uses: actions/upload-artifact@v4
         with:
