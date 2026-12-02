@@ -91,7 +91,7 @@
 
   // ---------------- 3. panel: Keyword replies, step by step ----------------
   V.panel = (layer, g) => {
-    const WX = 30, WY = 135, WW = 480, VH = 350; // window and its view (below the 26px bar)
+    const WX = 30, WY = 135, WW = 480, VH = 410; // window and its view (below the 26px bar)
     const win = el("div", "win"); css(win, { left: WX + "px", top: WY + "px", width: WW + "px", height: VH + 26 + "px" });
     win.appendChild(el("div", "bar", '<i style="left:12px;background:#ff5f57"></i><i style="left:25px;background:#febc2e"></i><i style="left:38px;background:#28c840"></i><div class="url">&#128274; app.sharmabakery.in/app/keywords.php</div>'));
     const view = el("div", "view"); win.appendChild(view);
@@ -110,7 +110,7 @@
     // dashboard page
     const dash = el("div", "page", `<h1>Good evening, Sharma Bakery</h1><div class="sub">Here is today on your WhatsApp numbers.</div>
       <div class="stats"><div class="stat"><b>184</b><span>Messages today</span></div><div class="stat"><b>37</b><span>New contacts</span></div><div class="stat"><b>12</b><span>Unanswered</span></div></div>
-      <div class="chart"><svg viewBox="0 0 686 230" width="686" height="230"><path d="M0 190 C80 170 120 120 190 130 S300 80 360 100 S480 40 540 70 S640 30 686 40" fill="none" stroke="#0b8475" stroke-width="3"/><path d="M0 190 C80 170 120 120 190 130 S300 80 360 100 S480 40 540 70 S640 30 686 40 V230 H0z" fill="rgba(67,226,192,.14)"/></svg></div>`);
+      <div class="chart"><svg viewBox="0 0 686 230" width="686" height="380" preserveAspectRatio="none"><path d="M0 190 C80 170 120 120 190 130 S300 80 360 100 S480 40 540 70 S640 30 686 40" fill="none" stroke="#0b8475" stroke-width="3"/><path d="M0 190 C80 170 120 120 190 130 S300 80 360 100 S480 40 540 70 S640 30 686 40 V230 H0z" fill="rgba(67,226,192,.14)"/></svg></div>`);
     main.appendChild(dash);
     // keyword page
     const kwp = el("div", "page");
@@ -120,7 +120,7 @@
     table.innerHTML = `<div class="tr"><div class="c1">KEYWORD</div><div class="c2">REPLY</div><div class="c3">MATCH</div><div class="c4">HITS</div></div>`;
     const newRow = el("div", "tr new", `<div class="c1"><span class="kw">price</span></div><div class="c2">Our cakes start at &#8377;450 for 500 g. Send MENU for the full list.</div><div class="c3"><span class="badge f">Fuzzy 80%</span></div><div class="c4">0</div>`);
     table.appendChild(newRow);
-    for (const [k, r, m, h] of [["menu", "Here is our menu: cakes, pastries, cookies and more.", "Contains", 128], ["timing", "We are open 9 AM to 10 PM, every day.", "Exact", 64], ["location", "Shop 4, MG Road. Map: maps.app/sharma", "Contains", 41], ["order", "Send ORDER and the item number to order.", "Starts with", 33]]) {
+    for (const [k, r, m, h] of [["menu", "Here is our menu: cakes, pastries, cookies and more.", "Contains", 128], ["timing", "We are open 9 AM to 10 PM, every day.", "Exact", 64], ["location", "Shop 4, MG Road. Map: maps.app/sharma", "Contains", 41], ["order", "Send ORDER and the item number to order.", "Starts with", 33], ["delivery", "Free delivery within 5 km, above \u20b9500.", "Fuzzy", 29], ["birthday", "Birthday cakes: 1 day notice, photo cakes too.", "Contains", 18], ["offer", "This week: 10% off on all pastries.", "Contains", 12]]) {
       table.appendChild(el("div", "tr", `<div class="c1"><span class="kw">${k}</span></div><div class="c2">${r}</div><div class="c3"><span class="badge">${m}</span></div><div class="c4">${h}</div>`));
     }
     kwp.appendChild(table); main.appendChild(kwp);
@@ -160,7 +160,7 @@
       const m = (e) => centerIn(e, scr);
       P = { kw: m(items["Keyword replies"]), newBtn: m(newBtn), inKw: m(inKw), inAl: m(inAl), inMa: m(inMa), fuzzy: m(optEls[4]), inRe: m(inRe), save: m(save), modal: m(modal) };
       modal.style.opacity = keep[0]; opts.style.opacity = keep[1];
-      const full = { s: 0.5, cx: 480, cy: 350 };
+      const full = { s: 0.5, cx: 480, cy: 410 };
       CAM = [
         [0, full], [S(0, 0.3), full], [S(0, 0.58), { s: 0.95, cx: 250, cy: P.kw.y }], [T.kwClick + 0.35, { s: 0.95, cx: 250, cy: P.kw.y }],
         [end(0) - 0.05, { s: 0.66, cx: 600, cy: 230 }],
@@ -257,8 +257,8 @@
     B.p.querySelector(".sb span").textContent = "9:41";
     layer.append(A.p, B.p);
     const pTime = el("div", "pill", moon + " 2:14 AM"); css(pTime, { left: "36px", top: "190px" });
-    const pTypo = el("div", "pill warn", "<i></i> typo? no problem"); css(pTypo, { left: "300px", top: "320px" });
-    const pSec = el("div", "pill", clock + " replied in 0.8 sec"); css(pSec, { left: "28px", top: "420px" });
+    const pTypo = el("div", "pill warn", "<i></i> typo? OK"); css(pTypo, { left: "14px", top: "262px" });
+    const pSec = el("div", "pill", clock + " 0.8 sec reply"); css(pSec, { left: "18px", top: "330px" });
     const stamp = el("div", "stamp", "AUTO REPLY"); css(stamp, { left: "150px", top: "555px" });
     const pNew = el("div", "pill", "<i></i> New customer"); css(pNew, { left: "330px", top: "190px" });
     const pWel = el("div", "pill", `<span style="display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#43e2c0">${tick}</span> Welcome message`); css(pWel, { left: "300px", top: "470px" });

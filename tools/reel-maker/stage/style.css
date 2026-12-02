@@ -49,7 +49,7 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: var(--in
 .win .bar i { position: absolute; top: 9px; width: 8px; height: 8px; border-radius: 50%; }
 .win .bar .url { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); width: 58%; height: 16px; border-radius: 8px; background: #fff; font: 500 8px/16px var(--ui); color: var(--muted); text-align: center; }
 .win .view { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; overflow: hidden; }
-.screen { position: absolute; left: 0; top: 0; width: 960px; height: 700px; transform-origin: 0 0; background: var(--paper); color: var(--text); font-family: var(--ui); }
+.screen { position: absolute; left: 0; top: 0; width: 960px; height: 820px; transform-origin: 0 0; background: var(--paper); color: var(--text); font-family: var(--ui); }
 
 /* ChatBox panel (desktop size, scaled by the camera) */
 .side { position: absolute; left: 0; top: 0; bottom: 0; width: 210px; background: var(--ink-2); color: #cfe0da; padding: 18px 14px; }
@@ -71,7 +71,7 @@ html, body { width: 540px; height: 960px; overflow: hidden; background: var(--in
 .stat { flex: 1; background: #fff; border-radius: 14px; padding: 16px; box-shadow: inset 0 0 0 1px var(--line); }
 .stat b { display: block; font: 800 28px var(--head); color: var(--text); }
 .stat span { font: 600 12px var(--ui); color: var(--muted); }
-.chart { margin-top: 16px; height: 230px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); position: relative; overflow: hidden; }
+.chart { margin-top: 16px; height: 380px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); position: relative; overflow: hidden; }
 .table { margin-top: 26px; background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
 .tr { display: flex; align-items: center; height: 54px; padding: 0 18px; border-top: 1px solid #efebe2; font: 600 14px var(--ui); color: var(--text); }
 .tr:first-child { border-top: 0; height: 40px; font: 700 11px var(--mono); letter-spacing: .12em; color: var(--muted); background: #faf8f3; }
