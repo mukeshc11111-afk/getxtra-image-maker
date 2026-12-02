@@ -1,0 +1,66 @@
+{
+  "id": "chatbox-auto-reply",
+  "product": "ChatBox",
+  "title": "ChatBox: Auto reply (keyword replies)",
+  "voice": { "name": "hi-IN-MadhurNeural", "rate": "+10%", "pitch": "+0Hz" },
+  "lead": 0.25,
+  "gap": 0.22,
+  "tail": 1.4,
+  "scenes": [
+    {
+      "id": "hook", "visual": "hook", "tag": "THE PROBLEM",
+      "say": "रात के दो बजे, customer ने price पूछा. और आप सो रहे थे?",
+      "cap": "2 AM, customer ne [price] poocha. Aur aap [so rahe] the?"
+    },
+    {
+      "id": "brand", "visual": "burst", "tag": "CHATBOX",
+      "say": "ChatBox में ये जवाब अपने आप जाता है. देखिए.",
+      "cap": "ChatBox mein jawab [apne aap] jaata hai. Dekhiye."
+    },
+    {
+      "id": "s1", "visual": "panel", "tag": "SETUP", "step": 1, "steps": 5, "section": "STEP ONE", "right": "KEYWORD REPLIES",
+      "say": "Step one: ChatBox खोलिए, और Keyword replies में जाइए.",
+      "cap": "[Step one:] ChatBox kholiye, [Keyword replies] mein jaiye."
+    },
+    {
+      "id": "s2", "visual": "panel", "tag": "SETUP", "step": 2, "steps": 5, "section": "NEW KEYWORD", "right": "KEYWORD",
+      "say": "New keyword दबाइए, और लिखिए, price.",
+      "cap": "[New keyword] dabaiye, aur likhiye [price]."
+    },
+    {
+      "id": "s3", "visual": "panel", "tag": "SETUP", "step": 3, "steps": 5, "section": "ALSO MATCH", "right": "MORE WORDS",
+      "say": "Also match में rate और कितना भी जोड़ दीजिए.",
+      "cap": "Also match mein [rate] aur [kitna] bhi jodiye."
+    },
+    {
+      "id": "s4", "visual": "panel", "tag": "SETUP", "step": 4, "steps": 5, "section": "MATCH", "right": "FUZZY",
+      "say": "Match में Fuzzy चुनिए, ताकि typo वाले message भी समझ आएँ.",
+      "cap": "Match: [Fuzzy] chuniye, taaki [typo] bhi samjhe."
+    },
+    {
+      "id": "s5", "visual": "panel", "tag": "SETUP", "step": 5, "steps": 5, "section": "REPLY", "right": "SAVE",
+      "say": "अब अपना reply लिखिए, और Save कर दीजिए.",
+      "cap": "Ab apna [reply] likhiye, aur [Save] kar dijiye."
+    },
+    {
+      "id": "r1", "visual": "phone", "tag": "THE RESULT",
+      "say": "हो गया. अब कोई भी लिखे, cake ka prise kitna hai,",
+      "cap": "Ho gaya. Ab koi bhi likhe, \"cake ka [prise] kitna hai\","
+    },
+    {
+      "id": "r2", "visual": "phone", "tag": "THE RESULT",
+      "say": "तो जवाब एक second में अपने आप जाता है. दिन हो या रात.",
+      "cap": "jawab [1 second] mein apne aap. Din ho ya [raat]."
+    },
+    {
+      "id": "r3", "visual": "phone", "tag": "BONUS",
+      "say": "और नया customer आए, तो welcome message भी अपने आप.",
+      "cap": "Naya customer aaye? [Welcome message] bhi apne aap."
+    },
+    {
+      "id": "cta", "visual": "cta", "tag": "LIVE DEMO",
+      "say": "ChatBox का live demo देखना है? getxtra डॉट in पर जाइए.",
+      "cap": "Live demo dekhna hai? Jaiye [WWW.GETXTRA.IN]"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "getxtra-reel-maker",
+  "private": true,
+  "type": "module",
+  "description": "Motion-graphics reels for GetXtra products: HTML stage rendered frame by frame, edge-tts voice, ffmpeg.",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
