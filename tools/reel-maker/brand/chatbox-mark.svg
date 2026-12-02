@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ChatBox">
+<defs><linearGradient id="rl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e2c0"/><stop offset="1" stop-color="#0b8475"/></linearGradient></defs>
+<rect width="64" height="64" rx="16" fill="#0e1c19"/>
+<path d="M21 13h22c6.1 0 11 4.9 11 11v9.5c0 6.1-4.9 11-11 11H28.6l-9.4 7.6c-1 .8-2.4.1-2.4-1.2v-7C12.9 42.2 10 38.2 10 33.5V24c0-6.1 4.9-11 11-11z" fill="url(#rl-g)"/>
+<path d="M20.6 30.2l4.6 4.6 8.6-9.4M30.2 33.4l1.4 1.4 8.6-9.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="51.5" cy="12.5" r="6.2" fill="#f26a1b" stroke="#0e1c19" stroke-width="3"/>
+</svg>

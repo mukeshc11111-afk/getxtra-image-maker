@@ -1,0 +1,78 @@
+# Reel Maker: Actions -> Reel Maker -> Run workflow (or a push to a reels/** branch).
+# Makes a 9:16 motion-graphics reel (1080x1920, 30 fps) from tools/reel-maker/reels/<reel>.json:
+# edge-tts Hindi/Hinglish voice (tts.py) -> HTML stage rendered frame by frame in Chromium (render.mjs) -> ffmpeg.
+# The MP4, stills and the voice timeline are kept as the artifact "reel-<id>" and saved on the branch generated-reels
+# (reels/<id>/).
+name: Reel Maker
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: 'Reel file in tools/reel-maker/reels (without .json)'
+        default: 'chatbox-auto-reply'
+  push:
+    branches: ['reels/**']
+    paths: ['tools/reel-maker/**', '.github/workflows/reel-maker.yml']
+permissions:
+  contents: write
+concurrency:
+  group: reel-maker-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      REEL: ${{ inputs.reel || 'chatbox-auto-reply' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        working-directory: tools/reel-maker
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core > /dev/null
+          pip install -q edge-tts==7.0.2
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Voice
+        working-directory: tools/reel-maker
+        run: python tts.py "reels/$REEL.json" "out/$REEL" && cat "out/$REEL/timeline.json"
+      - name: Stills
+        working-directory: tools/reel-maker
+        run: ONLY_STILLS=1 node render.mjs "reels/$REEL.json" "out/$REEL"
+      - name: Render
+        working-directory: tools/reel-maker
+        run: node render.mjs "reels/$REEL.json" "out/$REEL"
+      - name: Check and contact sheet
+        working-directory: tools/reel-maker/out/${{ env.REEL }}
+        run: |
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of compact "$REEL.mp4" | tee probe.txt
+          ffmpeg -v error -y -i "$REEL.mp4" -vf "fps=2,scale=180:320,tile=8x4" -q:v 3 sheet%02d.jpg
+          ffmpeg -v error -y -i "$REEL.mp4" -af ebur128 -f null - 2>&1 | grep -A3 "Integrated" | tee loudness.txt
+          rm -rf aud silent.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ env.REEL }}
+          path: tools/reel-maker/out/${{ env.REEL }}
+          retention-days: 14
+      - name: Save on branch generated-reels
+        run: |
+          set -e
+          SRC="$PWD/tools/reel-maker/out/$REEL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" generated-reels > /dev/null; then
+            git clone -q --depth 1 --branch generated-reels "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gr
+          else
+            git init -q gr && cd gr && git checkout -q --orphan generated-reels && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..
+          fi
+          cd gr
+          mkdir -p "reels/$REEL" && rm -rf "reels/$REEL"/* && cp -r "$SRC"/. "reels/$REEL/"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "Reel $REEL (${GITHUB_SHA::7})" || echo "nothing new"
+          git push -q origin generated-reels

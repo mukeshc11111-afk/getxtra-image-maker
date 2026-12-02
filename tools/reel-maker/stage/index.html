@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Reel stage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="groups"></div>
+  <div id="brand"><img src="../brand/getxtra-logo.png" alt="GetXtra"></div>
+  <div id="hud"><span class="l"></span><span class="r"></span><div class="bars"></div></div>
+  <div id="section"></div>
+  <div id="cap"></div>
+  <canvas id="fxc" width="1080" height="1920" style="position:absolute;inset:0;width:540px;height:960px;z-index:40;pointer-events:none"></canvas>
+  <div id="cursor"></div>
+  <div id="ripple"></div>
+</div>
+<script src="engine.js"></script>
+<script src="scenes-chatbox.js"></script>
+</body>
+</html>
