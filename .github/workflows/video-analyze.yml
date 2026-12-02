@@ -1,0 +1,51 @@
+# Reads the example reel Video-62442.mp4: frames every 0.5 s, scene cuts, loudness and a Hindi/Hinglish transcript.
+# Runs on a push to analysis/** only; the result is the artifact "video-analysis".
+name: Example video analysis
+on:
+  push:
+    branches: ['analysis/**']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+          pip install -q faster-whisper
+      - name: Analyze
+        run: |
+          set -x
+          V=Video-62442.mp4; O=out; mkdir -p $O/frames
+          ffprobe -v error -show_format -show_streams $V > $O/probe.txt
+          ffmpeg -v error -i $V -vf "fps=2,scale=360:640" -q:v 3 $O/frames/f%03d.jpg
+          ffmpeg -v error -i $V -vf "fps=2,scale=180:320,tile=8x3" -q:v 3 $O/sheet%02d.jpg
+          ffmpeg -i $V -vf "select='gt(scene,0.3)',showinfo" -f null - 2> $O/scenes-raw.txt || true
+          grep -o 'pts_time:[0-9.]*' $O/scenes-raw.txt > $O/scenes.txt || true
+          ffmpeg -i $V -af ebur128 -f null - 2>&1 | tail -15 > $O/loudness.txt
+          ffmpeg -i $V -af "astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level" -f null - 2>&1 | grep RMS | awk 'NR%24==1' > $O/rms.txt || true
+          ffmpeg -v error -i $V -ac 1 -ar 16000 $O/audio.wav
+          ffmpeg -v error -i $O/audio.wav -lavfi "showspectrumpic=s=1200x400:legend=1" $O/spectrum.png
+          ffmpeg -v error -i $O/audio.wav -lavfi "showwavespic=s=1200x200" $O/wave.png
+      - name: Transcript
+        run: |
+          python - <<'EOF'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          for lang in ("hi", None):
+              segs, info = m.transcribe("out/audio.wav", language=lang, vad_filter=False, word_timestamps=False)
+              name = "transcript-hi.txt" if lang else "transcript-auto.txt"
+              with open("out/" + name, "w") as f:
+                  f.write(f"lang={info.language} p={info.language_probability:.2f}\n")
+                  for s in segs:
+                      f.write(f"[{s.start:6.2f}-{s.end:6.2f}] {s.text}\n")
+          EOF
+          cat out/transcript-*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-analysis
+          path: out
+          retention-days: 7
