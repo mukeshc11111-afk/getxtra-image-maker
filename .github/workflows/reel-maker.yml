@@ -35,7 +35,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core > /dev/null
-          pip install -q edge-tts==7.0.2
+          pip install -q -U edge-tts && pip show edge-tts | head -2
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium > /dev/null
       - name: Voice
