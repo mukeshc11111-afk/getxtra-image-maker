@@ -1,0 +1,82 @@
+{
+ "total": 44.906,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 5.146,
+   "voice_at": 0.25,
+   "voice": 4.676
+  },
+  {
+   "id": "brand",
+   "start": 5.146,
+   "dur": 4.618,
+   "voice_at": 0.0,
+   "voice": 4.398
+  },
+  {
+   "id": "s1",
+   "start": 9.763,
+   "dur": 3.885,
+   "voice_at": 0.0,
+   "voice": 3.665
+  },
+  {
+   "id": "s2",
+   "start": 13.648,
+   "dur": 2.696,
+   "voice_at": 0.0,
+   "voice": 2.476
+  },
+  {
+   "id": "s3",
+   "start": 16.345,
+   "dur": 2.971,
+   "voice_at": 0.0,
+   "voice": 2.751
+  },
+  {
+   "id": "s4",
+   "start": 19.316,
+   "dur": 3.999,
+   "voice_at": 0.0,
+   "voice": 3.779
+  },
+  {
+   "id": "s5",
+   "start": 23.315,
+   "dur": 3.055,
+   "voice_at": 0.0,
+   "voice": 2.835
+  },
+  {
+   "id": "r1",
+   "start": 26.37,
+   "dur": 4.023,
+   "voice_at": 0.0,
+   "voice": 3.803
+  },
+  {
+   "id": "r2",
+   "start": 30.393,
+   "dur": 4.97,
+   "voice_at": 0.0,
+   "voice": 4.75
+  },
+  {
+   "id": "r3",
+   "start": 35.363,
+   "dur": 3.319,
+   "voice_at": 0.0,
+   "voice": 3.099
+  },
+  {
+   "id": "cta",
+   "start": 38.682,
+   "dur": 6.224,
+   "voice_at": 0.0,
+   "voice": 4.824
+  }
+ ]
+}
