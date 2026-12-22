@@ -1,0 +1,28 @@
+name: BillXtra reel voice (ElevenLabs Chris)
+on: { push: { branches: ['marketing/billxtra-reel-voice'] } }
+permissions: { contents: read }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Speak every line (eleven_v3, Chris, hi, stability 0.5)
+        env: { K: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: |
+          set -euo pipefail
+          [ -n "$K" ] || { echo 'RESULT: secret ELEVENLABS_API_KEY is missing in this repository'; exit 1; }
+          mkdir -p out
+          n=$(jq length voice/lines.json)
+          for i in $(seq 0 $((n-1))); do
+            id=$(jq -r ".[$i].id" voice/lines.json)
+            jq ".[$i] | {text, model_id: \"eleven_v3\", language_code: \"hi\", voice_settings: {stability: 0.5}}" voice/lines.json > body.json
+            code=$(curl -s -o "out/$id.json" -w '%{http_code}' -X POST -H "xi-api-key: $K" -H 'Content-Type: application/json' \
+              --data @body.json "https://api.elevenlabs.io/v1/text-to-speech/iP95p4xoKVk53GoZ742B/with-timestamps?output_format=mp3_44100_128")
+            echo "$id: HTTP $code"
+            [ "$code" = 200 ] || { jq -c . "out/$id.json" || true; exit 1; }
+            jq -r .audio_base64 "out/$id.json" | base64 -d > "out/$id.mp3"
+            jq '{alignment, normalized_alignment}' "out/$id.json" > "out/$id.align.json"; rm "out/$id.json"
+          done
+          echo "meter: $(curl -s -H "xi-api-key: $K" https://api.elevenlabs.io/v1/user/subscription | jq -c '{character_count, character_limit}')"
+      - uses: actions/upload-artifact@v4
+        with: { name: billxtra-reel-voice, path: out/, retention-days: 3 }
